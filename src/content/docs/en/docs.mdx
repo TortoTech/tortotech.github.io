@@ -11,28 +11,28 @@ Torto is dedicated to **reimagining the PC reading experience**: focusing on one
 
 ## Core Capabilities
 
-- **Focus Mode (built for ADHD & deep reading)**: read one semantic unit at a time with a steady baseline anchor (switchable between **Dim Surroundings** and **Background Highlight**); navigation, highlights, notes, footnotes, and AI chat always follow the active content.
-- **Native rendering & unified codebase**: desktop renders in Rust (`egui + Parley + Vello + wgpu`) with Typst-style line breaking; Android shares the exact same Rust core via UniFFI with a native Kotlin + Jetpack Compose UI (iOS in development).
-- **AI-assisted layout & STEM toolkit (optional)**: recognizes section headings, sourced quotations, and figure/table captions, folds inline citations, renders math formulas as native LaTeX with **formula symbol notes**, and transforms dense tables into **interactive AI charts**.
-- **Context-bound AI chat (optional)**: supports floating inline popup and pinned sidebar modes with clipboard image paste and optional web search; type `/` for reading skills and `@` for citations with clickable source jumps.
-- **Reading statistics**: automatically logs reading time (auto-pauses after 5 minutes of inactivity), per-book completion records, and cumulative milestones with WebDAV sync.
-- **Formats, local PDF reflow & scanned OCR**: EPUB, MOBI, AZW/AZW3, FB2/FBZ, CBZ, CHM and PDF; text PDFs reflow locally with automatic header/footer stripping, while scanned PDFs support OCR reflow.
+- **Focus Mode (built for ADHD & close reading)**: read one paragraph at a time with a steady baseline anchor (switchable between **Dim Surroundings** and **Background Highlight**); highlights, notes, footnotes, and AI chat follow the active paragraph.
+- **Native speed & Typst typography**: built natively in Rust without a bundled browser, pairing fast startup and low memory usage with Typst-grade linebreaking and per-language font settings.
+- **STEM reading toolkit (optional)**: converts formula images into crisp LaTeX with **formula symbol definitions** (Left `Alt`), previews referenced figures and tables in place (`0`), and flips data tables into **visual charts** (`4`).
+- **Grounded AI companion (optional)**: ask quick questions beside a paragraph (`Tab`) or in the full-book sidebar, with clipboard image paste, optional web search, `/` skills, and clickable green badges that jump back to the source passage.
+- **Reading statistics**: automatically logs reading time (pausing after 5 minutes of inactivity), finished book logs, and cumulative milestones with WebDAV sync.
+- **Formats & PDF reflow**: supports EPUB, MOBI, AZW/AZW3, FB2/FBZ, CBZ, CHM, and PDF; text PDFs reflow locally with automatic header/footer removal, and scanned PDFs reflow via OCR.
 
 ---
 
 ## Configuration & Guides
 
-- [Focus Mode Guide](../guides/focus-mode/): paragraph navigation, focus styles, sentence splitting (`3`), table chart toggle (`4`), media preview (`0`), folded footnotes & formula symbol notes (Left `Alt`), and hidden cursor immersion.
-- [OCR Providers Guide](../guides/ocr-providers/): enable full-document OCR and reflow for scanned PDFs with PaddleOCR or MinerU.
-- [Cloud Storage Providers Guide](../guides/cloud-storage/): sync books, progress, highlights, notes, PDF reflow layouts, and reading statistics via private WebDAV (with 6 built-in presets including cstcloud, InfiniCLOUD, and Nutstore).
+- [Focus Mode Guide](../guides/focus-mode/): paragraph navigation, focus styles, sentence splitting (`3`), table chart toggle (`4`), media preview (`0`), and footnotes & formula symbol notes (Left `Alt`).
+- [OCR Providers Guide](../guides/ocr-providers/): enable OCR reflow for scanned PDFs with PaddleOCR or MinerU.
+- [Cloud Storage Providers Guide](../guides/cloud-storage/): sync books, progress, highlights, notes, PDF reflows, and reading stats via private WebDAV (with built-in presets for cstcloud, InfiniCLOUD, Nutstore, and more).
 
 ---
 
 ## Download Installers
 
-Visit the [Download Page](../../download/) to get the latest Windows 64-bit MSI installer or portable ZIP, macOS Apple Silicon / Intel DMG, and Android ARM64 / x86_64 APK.
+Visit the [Download Page](../../download/) to get the latest Windows installer or portable ZIP, macOS (Apple Silicon / Intel) DMG, and Android APK.
 
-Both desktop and Android releases are now built and published together on [Torto GitHub](https://github.com/TortoTech/torto), with a [Gitee mirror](https://gitee.com/TortoTech/torto/releases) available as well.
+Source code and releases are hosted on [Torto GitHub](https://github.com/TortoTech/torto), with a [Gitee mirror](https://gitee.com/TortoTech/torto/releases) available as well.
 
 ---
 

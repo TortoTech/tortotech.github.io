@@ -64,8 +64,8 @@ Focus Mode provides dedicated shortcuts for seamless keyboard-driven reading:
 
 Every shortcut can be customized under **Settings → Shortcuts**.
 
-:::note[Unified Rust Core on Android]
-Android is now built inside `TortoTech/torto` and shares the same Rust core via UniFFI. Enable "Focus mode" in the Android reader's typography sheet: swipe vertically to switch or scroll the active unit, swipe horizontally to turn pages, and tap a unit to activate it; "Split by sentence" works there as well.
+:::note[Focus Mode on Android]
+Enable "Focus mode" in the Android reader's typography sheet: swipe vertically to switch or scroll the active paragraph, swipe horizontally to turn pages, and tap any passage to focus it; "Split by sentence" is available right in the same sheet.
 :::
 
 ---

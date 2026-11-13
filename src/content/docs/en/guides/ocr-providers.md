@@ -10,9 +10,9 @@ Torto's "PDF OCR & Reflow" feature converts scanned PDF books into reflowable, s
 | **PaddleOCR** (Default) | Official Baidu PaddlePaddle service for scanned books | 20,000 pages / day free quota |
 | **MinerU** | OpenDataLab service specializing in formulas & complex layouts | 2,000 pages / day free quota (up to 600 pages / file) |
 
-In Torto, open **Settings → OCR** to switch providers and enter your credentials. Tokens are saved locally in `credentials.json` inside your app config or portable data directory and are excluded from cloud sync and diagnostic exports.
+In Torto, open **Settings → OCR** to switch providers and enter your credentials. Tokens are stored locally on your device and never uploaded to any third-party server.
 
-Once completed, OCR reflow layouts also sync to your Android device over WebDAV so you can keep reading without re-running OCR. Text-based PDFs also support zero-cost local reflow without an OCR provider.
+Once completed, OCR reflow layouts sync to your Android device over WebDAV so you can keep reading without re-running OCR. Text-based PDFs also support instant local reflow without an OCR provider.
 
 Once recognized, the OCR reflow layout is shared to your Android devices through cloud sync (WebDAV), so your phone can read the reflowed version without re-running recognition.
 

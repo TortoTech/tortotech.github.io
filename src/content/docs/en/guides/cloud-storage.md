@@ -3,7 +3,7 @@ title: Cloud Storage & WebDAV Setup Guide
 description: Configure private WebDAV sync for Torto using cstcloud (Recommended), Nutstore (坚果云), InfiniCLOUD, Koofr, STRATO HiDrive, Yandex Disk, or custom WebDAV servers.
 ---
 
-Torto syncs your book library, reading progress, highlights, inline notes and reading statistics across desktop and mobile devices via standard **WebDAV**; local and OCR PDF reflow layouts generated on desktop also sync so your phone can keep reading seamlessly. All data transfers directly between your device and your personal cloud storage with zero relay servers, while WebDAV credentials remain local in `credentials.json` and are excluded from sync and diagnostics.
+Torto syncs your book library, reading progress, highlights, inline notes, and reading statistics across desktop and mobile devices via standard **WebDAV**; PDF reflow layouts generated on desktop also sync so your phone can continue reading seamlessly. All data transfers directly between your device and your personal cloud storage with zero relay servers.
 
 The app includes **6 built-in presets** and supports any standard custom WebDAV endpoint.
 
