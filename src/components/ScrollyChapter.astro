@@ -1,0 +1,237 @@
+---
+import type { ScrollyChapterData } from '../data/landing';
+
+export interface Props {
+  chapter: ScrollyChapterData;
+  zoomHint: string;
+  stepOfLabel: string;
+}
+
+const { chapter, zoomHint, stepOfLabel } = Astro.props;
+const firstStep = chapter.steps[0];
+const totalSteps = chapter.steps.length;
+---
+
+<section class="chapter" id={chapter.id} data-chapter={chapter.num} data-scrolly-chapter>
+  <div class="container">
+    <header class="chapter-header">
+      <div class="chapter-eyebrow">
+        <span class="chapter-num">{chapter.num}</span>
+        <span class="chapter-kicker">{chapter.kicker}</span>
+      </div>
+      <h2 class="chapter-title">{chapter.title}</h2>
+      <p class="chapter-subtitle">{chapter.subtitle}</p>
+    </header>
+
+    <div class="scrolly-grid">
+      <div class="story-steps">
+        {
+          chapter.steps.map((step, idx) => {
+            const hasVariants = Boolean(step.variants && step.variants.length > 0);
+            const firstVariant = hasVariants ? step.variants![0] : null;
+            const initialMobileImg = firstVariant ? firstVariant.image : step.image;
+            const initialMobileAlt = firstVariant ? firstVariant.imageAlt : step.imageAlt;
+            return (
+              <article
+                class:list={['story-step', idx === 0 && 'is-active']}
+                data-step-index={idx}
+                data-step-id={step.id}
+                data-image={initialMobileImg}
+                data-alt={initialMobileAlt}
+                data-badge={step.calloutBadge}
+                data-text={step.calloutText}
+                data-key-hints={step.keyHints.join('|')}
+                tabindex="0"
+              >
+                <div class="step-meta">
+                  <span class="step-index">
+                    {chapter.num}.{idx + 1}
+                  </span>
+                  {step.keyHints.length > 0 && (
+                    <div class="step-keys" aria-hidden="true">
+                      {step.keyHints.map((k) => (
+                        <kbd class="keycap">{k}</kbd>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                <h3 class="step-title">{step.title}</h3>
+                <p class="step-summary">{step.summary}</p>
+
+                {hasVariants && (
+                  <div class="variant-pills" role="group" aria-label={step.title}>
+                    {step.variants!.map((variant, vIdx) => (
+                      <button
+                        type="button"
+                        class:list={['variant-btn', vIdx === 0 && 'is-active']}
+                        data-variant-id={variant.id}
+                        data-variant-image={variant.image}
+                        data-variant-alt={variant.imageAlt}
+                        data-variant-badge={variant.calloutBadge}
+                        data-variant-text={variant.calloutText}
+                        aria-pressed={vIdx === 0 ? 'true' : 'false'}
+                      >
+                        {variant.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                <div class="step-mobile-preview">
+                  <button
+                    type="button"
+                    class="step-mobile-shot"
+                    data-lightbox-src={initialMobileImg}
+                    data-lightbox-alt={initialMobileAlt}
+                    data-lightbox-caption={step.calloutText}
+                    aria-label={`${zoomHint}: ${step.title}`}
+                  >
+                    <img
+                      class="mobile-preview-img"
+                      src={initialMobileImg}
+                      alt={initialMobileAlt}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </button>
+
+                  {step.insets && step.insets.length > 0 && (
+                    <div class="mobile-insets">
+                      {step.insets.map((inset) => (
+                        <button
+                          type="button"
+                          class="inset-card"
+                          data-lightbox-src={inset.image}
+                          data-lightbox-alt={inset.alt}
+                          data-lightbox-caption={`${inset.label} — ${inset.alt}`}
+                        >
+                          <img src={inset.image} alt={inset.alt} loading="lazy" decoding="async" />
+                          <span class="inset-label">{inset.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  <div class="mobile-callout">
+                    <span class="callout-badge mobile-callout-badge">{step.calloutBadge}</span>
+                    <span class="mobile-callout-text">{step.calloutText}</span>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="story-stage">
+        <div class="stage-sticky">
+          <div class="stage-frame">
+            <div class="stage-chrome">
+              <div class="chrome-left">
+                <span class="chrome-dots" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="stage-counter" data-stage-counter>
+                  {chapter.num} · {stepOfLabel} 1/{totalSteps}
+                </span>
+              </div>
+
+              <div class="chrome-keys" data-stage-keys aria-hidden="true">
+                {firstStep.keyHints.map((k) => (
+                  <kbd class="keycap keycap-sm">{k}</kbd>
+                ))}
+              </div>
+
+              <div class="chrome-right">
+                <div class="stage-dots" role="tablist" aria-label={chapter.title}>
+                  {
+                    chapter.steps.map((step, idx) => (
+                      <button
+                        type="button"
+                        class:list={['stage-dot', idx === 0 && 'is-active']}
+                        data-dot-index={idx}
+                        aria-label={`${stepOfLabel} ${idx + 1}: ${step.title}`}
+                        aria-selected={idx === 0 ? 'true' : 'false'}
+                      />
+                    ))
+                  }
+                </div>
+                <button
+                  type="button"
+                  class="stage-zoom-btn"
+                  data-stage-zoom
+                  aria-label={zoomHint}
+                  title={zoomHint}
+                >
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M12.5 3.5h4v4M7.5 16.5h-4v-4M16.5 3.5l-5 5M3.5 16.5l5-5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>{zoomHint}</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-viewport" data-stage-viewport>
+              {
+                chapter.steps.map((step, idx) =>
+                  step.variants && step.variants.length > 0 ? (
+                    step.variants.map((variant, vIdx) => (
+                      <img
+                        class:list={['stage-img', idx === 0 && vIdx === 0 && 'is-active']}
+                        data-layer-step={idx}
+                        data-layer-variant={variant.id}
+                        src={variant.image}
+                        alt={variant.imageAlt}
+                        loading={chapter.num === '01' && idx === 0 && vIdx === 0 ? 'eager' : 'lazy'}
+                        decoding="async"
+                      />
+                    ))
+                  ) : (
+                    <img
+                      class:list={['stage-img', idx === 0 && 'is-active']}
+                      data-layer-step={idx}
+                      src={step.image}
+                      alt={step.imageAlt}
+                      loading={chapter.num === '01' && idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                    />
+                  )
+                )
+              }
+
+              {
+                chapter.steps.map((step, idx) =>
+                  step.insets && step.insets.length > 0 ? (
+                    <div
+                      class:list={['stage-insets', idx === 0 && 'is-active']}
+                      data-insets-step={idx}
+                    >
+                      {step.insets.map((inset) => (
+                        <button
+                          type="button"
+                          class="inset-card"
+                          data-lightbox-src={inset.image}
+                          data-lightbox-alt={inset.alt}
+                          data-lightbox-caption={`${inset.label} — ${inset.alt}`}
+                        >
+                          <img src={inset.image} alt={inset.alt} loading="lazy" decoding="async" />
+                          <span class="inset-label">{inset.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  ) : null
+                )
+              }
+            </div>
+
+            <div class="stage-callout">
+              <span class="callout-badge" data-stage-badge>{firstStep.calloutBadge}</span>
+              <p class="callout-text" data-stage-text>{firstStep.calloutText}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

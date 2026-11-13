@@ -11,28 +11,28 @@ Torto 致力于**重塑 PC 阅读体验**：一次只专注于一个有意义的
 
 ## 核心能力一览
 
-- **专注模式**：按内容语义逐单元阅读，视线稳定锚定，导航、高亮、批注、脚注与 AI 对话始终跟随当前内容。
-- **原生渲染**：桌面端由 Rust 完成解析、排版、分页与渲染，不嵌入浏览器；Android 端由纯 Dart 阅读内核实现。
-- **AI 辅助排版（可选）**：识别小节标题、有来源的引用与图表注释，折叠文内引用标记，并识别文字与图片公式（可复制 LaTeX）。
-- **随段 AI 伴读（可选）**：对话绑定当前阅读单元，输入 `/` 唤起阅读技能、`@` 添加引用，回答附带原文出处。
-- **阅读统计**：自动记录阅读时长、历史与读完状态，支持多设备云同步。
-- **多格式与扫描 PDF**：EPUB、MOBI、AZW/AZW3、FB2/FBZ、CBZ、CHM 与 PDF；扫描版 PDF 可 OCR 转为可重排文字。
+- **专注模式（专为 ADHD 与精读打造）**：按内容语义逐单元阅读，视线稳定锚定（支持「淡化周边段落」与「高亮当前段落」两种样式），导航、高亮、批注、脚注与 AI 对话始终跟随当前内容。
+- **原生渲染与同仓架构**：基于自研 Rust 渲染管线（`egui + Parley + Vello + wgpu`）与 Typst 级排版算法完成解析与分页；Android 端通过 UniFFI 复用同一 Rust 核心，配合 Kotlin + Jetpack Compose 实现原生交互（iOS 版开发中）。
+- **AI 辅助排版与理工科套件（可选）**：识别小节标题、有来源的引用与图表注释，折叠文内引用标记，识别文字与图片公式为原生 LaTeX 并生成**公式符号说明**，还支持将复杂表格一键转为**可视化图表**。
+- **随段 AI 伴读（可选）**：提供浮窗与侧栏两种对话模式，紧扣当前阅读单元；支持剪贴板粘贴图片、可选联网搜索，输入 `/` 唤起阅读技能、`@` 添加引用，回答附带可跳转原文出处。
+- **阅读统计**：自动记录阅读时长（5 分钟无操作自动暂停）、单书档案与完读里程碑，支持多设备云同步。
+- **多格式、PDF 本地重排与扫描 OCR**：EPUB、MOBI、AZW/AZW3、FB2/FBZ、CBZ、CHM 与 PDF；文字版 PDF 支持本地去页眉页脚智能重排，扫描版 PDF 可借由 OCR 转为可重排文字。
 
 ---
 
 ## 配置指南
 
-- [专注模式精读指南](../guides/focus-mode/)：逐段自然推进、居中视线锚定、智能按句拆读（`3`）、随段折叠脚注（左 `Alt`）与无光标沉浸精读。
+- [专注模式精读指南](../guides/focus-mode/)：逐段自然推进、两种聚焦样式、智能按句拆读（`3`）、表格可视化切换（`4`）、大图/公式预览（`0`）、折叠脚注与公式符号备注（左 `Alt`）及无光标沉浸精读。
 - [OCR 服务商配置指南](../guides/ocr-providers/)：为扫描版 PDF 开启智能文字识别与排版重排，支持 PaddleOCR 与 MinerU。
-- [云盘服务商配置指南](../guides/cloud-storage/)：通过私有 WebDAV 协议在电脑与手机间直接双向同步书籍、进度、高亮、笔记与阅读统计（内置坚果云、InfiniCLOUD 等预设）。
+- [云盘服务商配置指南](../guides/cloud-storage/)：通过私有 WebDAV 协议在电脑与手机间直接双向同步书籍、进度、高亮、笔记、PDF 重排与阅读统计（内置中国科技云、坚果云、InfiniCLOUD 等 6 个预设）。
 
 ---
 
 ## 获取安装包
 
-前往[官方下载页](../../download/)获取最新的 Windows 64位 MSI、macOS Apple Silicon / Intel DMG 或 Android APK 安装包。
+前往[官方下载页](../../download/)获取最新的 Windows 64 位 MSI 安装包或免安装便携 ZIP、macOS Apple Silicon / Intel DMG、Android ARM64 / x86_64 APK。
 
-桌面端源码与发行版托管于 [Torto GitHub](https://github.com/TortoTech/torto)，移动端源码托管于 [Torto App GitHub](https://github.com/TortoTech/torto-app)。
+桌面端与 Android 移动端已统一合入 [Torto GitHub](https://github.com/TortoTech/torto) 主仓库构建发布，亦可通过 [Gitee 国内镜像](https://gitee.com/TortoTech/torto/releases) 下载。
 
 ---
 

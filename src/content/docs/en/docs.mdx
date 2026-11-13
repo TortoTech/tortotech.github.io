@@ -11,28 +11,28 @@ Torto is dedicated to **reimagining the PC reading experience**: focusing on one
 
 ## Core Capabilities
 
-- **Focus Mode**: read one semantic unit at a time with a steady reading anchor; navigation, highlights, notes, footnotes and AI chat always follow the active content.
-- **Native rendering**: the desktop app parses, typesets, paginates and renders in Rust without a browser; the Android app uses a pure-Dart reading core.
-- **AI-assisted layout (optional)**: recognizes section headings, sourced quotations and figure or table captions, folds inline citations into markers, and recognizes text and image formulas with LaTeX copying.
-- **Context-bound AI chat (optional)**: conversations attach to the active unit; type `/` for reading skills and `@` to add citations, with answers citing the source text.
-- **Reading statistics**: automatically tracks reading time, history and completion, with cross-device cloud sync.
-- **Formats & scanned PDF**: EPUB, MOBI, AZW/AZW3, FB2/FBZ, CBZ, CHM and PDF; scanned PDFs can be OCR'd into reflowable text.
+- **Focus Mode (built for ADHD & deep reading)**: read one semantic unit at a time with a steady baseline anchor (switchable between **Dim Surroundings** and **Background Highlight**); navigation, highlights, notes, footnotes, and AI chat always follow the active content.
+- **Native rendering & unified codebase**: desktop renders in Rust (`egui + Parley + Vello + wgpu`) with Typst-style line breaking; Android shares the exact same Rust core via UniFFI with a native Kotlin + Jetpack Compose UI (iOS in development).
+- **AI-assisted layout & STEM toolkit (optional)**: recognizes section headings, sourced quotations, and figure/table captions, folds inline citations, renders math formulas as native LaTeX with **formula symbol notes**, and transforms dense tables into **interactive AI charts**.
+- **Context-bound AI chat (optional)**: supports floating inline popup and pinned sidebar modes with clipboard image paste and optional web search; type `/` for reading skills and `@` for citations with clickable source jumps.
+- **Reading statistics**: automatically logs reading time (auto-pauses after 5 minutes of inactivity), per-book completion records, and cumulative milestones with WebDAV sync.
+- **Formats, local PDF reflow & scanned OCR**: EPUB, MOBI, AZW/AZW3, FB2/FBZ, CBZ, CHM and PDF; text PDFs reflow locally with automatic header/footer stripping, while scanned PDFs support OCR reflow.
 
 ---
 
 ## Configuration & Guides
 
-- [Focus Mode Guide](../guides/focus-mode/): paragraph navigation, centered baseline anchor, sentence splitting (`3`), folded footnotes (Left `Alt`), and hidden cursor immersion.
+- [Focus Mode Guide](../guides/focus-mode/): paragraph navigation, focus styles, sentence splitting (`3`), table chart toggle (`4`), media preview (`0`), folded footnotes & formula symbol notes (Left `Alt`), and hidden cursor immersion.
 - [OCR Providers Guide](../guides/ocr-providers/): enable full-document OCR and reflow for scanned PDFs with PaddleOCR or MinerU.
-- [Cloud Storage Providers Guide](../guides/cloud-storage/): sync books, progress, highlights, notes and reading statistics directly between devices using private WebDAV (with presets for InfiniCLOUD, Nutstore, and more).
+- [Cloud Storage Providers Guide](../guides/cloud-storage/): sync books, progress, highlights, notes, PDF reflow layouts, and reading statistics via private WebDAV (with 6 built-in presets including cstcloud, InfiniCLOUD, and Nutstore).
 
 ---
 
 ## Download Installers
 
-Visit the [Download Page](../../download/) to get the latest 64-bit Windows MSI, macOS Apple Silicon / Intel DMG, or Android APK.
+Visit the [Download Page](../../download/) to get the latest Windows 64-bit MSI installer or portable ZIP, macOS Apple Silicon / Intel DMG, and Android ARM64 / x86_64 APK.
 
-Desktop source and releases are hosted on [Torto GitHub](https://github.com/TortoTech/torto), and the Android app is hosted on [Torto App GitHub](https://github.com/TortoTech/torto-app).
+Both desktop and Android releases are now built and published together on [Torto GitHub](https://github.com/TortoTech/torto), with a [Gitee mirror](https://gitee.com/TortoTech/torto/releases) available as well.
 
 ---
 

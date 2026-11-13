@@ -18,12 +18,12 @@ export default defineConfig({
         en: 'Torto Reader',
       },
       description:
-        'A local-first ebook reader built around Focus Mode for Windows, macOS and Android.',
+        'A local-first ebook reader for ADHD and STEM literature on Windows, macOS and Android.',
       logo: {
-        src: './public/images/logo.png',
+        src: './public/images/logo.svg',
         alt: 'Torto',
       },
-      favicon: '/images/logo.png',
+      favicon: '/images/logo.svg',
       defaultLocale: 'root',
       locales: {
         root: { label: '简体中文', lang: 'zh-CN' },

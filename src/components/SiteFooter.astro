@@ -1,0 +1,58 @@
+---
+export interface Props {
+  base: string;
+  docsHref: string;
+  downloadHref: string;
+  copy: string;
+  docsLabel: string;
+  downloadLabel: string;
+  releasesLabel: string;
+  giteeLabel: string;
+  thanksLabel: string;
+}
+
+const {
+  base,
+  docsHref,
+  downloadHref,
+  copy,
+  docsLabel,
+  downloadLabel,
+  releasesLabel,
+  giteeLabel,
+  thanksLabel,
+} = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img
+        src={`${base}images/logo.svg`}
+        alt="Torto"
+        width="26"
+        height="26"
+        loading="lazy"
+        decoding="async"
+      />
+      <span>{copy}</span>
+    </div>
+
+    <div class="footer-links">
+      <a href={downloadHref}>{downloadLabel}</a>
+      <a href={docsHref}>{docsLabel}</a>
+      <a href="https://github.com/TortoTech/torto/releases" target="_blank" rel="noopener noreferrer">
+        {releasesLabel}
+      </a>
+      <a href="https://gitee.com/TortoTech/torto/releases" target="_blank" rel="noopener noreferrer">
+        {giteeLabel}
+      </a>
+      <a href="https://linux.do/t/topic/3104255" target="_blank" rel="noopener noreferrer">
+        {thanksLabel}
+      </a>
+      <a href="https://github.com/TortoTech" target="_blank" rel="noopener noreferrer">
+        github.com/TortoTech
+      </a>
+    </div>
+  </div>
+</footer>
