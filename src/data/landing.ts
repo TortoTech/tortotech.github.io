@@ -37,17 +37,6 @@ export interface ScrollyChapterData {
   steps: StoryStep[];
 }
 
-export interface StatSlide {
-  id: string;
-  label: string;
-  metric: string;
-  caption: string;
-  image: string;
-  imageAlt: string;
-  calloutBadge: string;
-  calloutText: string;
-}
-
 export interface PlatformCard {
   badge: string;
   title: string;
@@ -72,7 +61,6 @@ export interface LandingContent {
   };
   nav: {
     showcase: string;
-    stats: string;
     platforms: string;
     docs: string;
     download: string;
@@ -97,15 +85,6 @@ export interface LandingContent {
     stepOf: string;
   };
   chapters: ScrollyChapterData[];
-  stats: {
-    id: string;
-    num: string;
-    kicker: string;
-    title: string;
-    subtitle: string;
-    quote: string;
-    slides: StatSlide[];
-  };
   platforms: {
     id: string;
     kicker: string;
@@ -149,7 +128,6 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       },
       nav: {
         showcase: '功能亮点',
-        stats: '阅读统计',
         platforms: '全平台',
         docs: '使用文档',
         download: '立即下载',
@@ -427,47 +405,6 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           ],
         },
       ],
-      stats: {
-        id: 'stats',
-        num: '05',
-        kicker: 'READING STATISTICS',
-        title: '记录每一分专注：我用它读完了 10 多本书',
-        subtitle:
-          '五分钟无操作自动暂停计时，真实记录你的每日阅读时长、每本书的完读历程与累计里程碑。',
-        quote: '“我信奉名言 Eat your own dog food，用这个阅读器已经看完 10 多本书了。” —— 作者 bobox',
-        slides: [
-          {
-            id: 'week',
-            label: '周统计',
-            metric: '6h 16m · 本周 7 天 · 19 本书',
-            caption: '按周 / 月 / 年 / 总查看每日专注时长分布。',
-            image: s('stats-week.webp'),
-            imageAlt: 'Torto 周阅读统计界面',
-            calloutBadge: '周视图',
-            calloutText: '点击任意柱状或底部书籍卡片，即可查看单书详细记录。',
-          },
-          {
-            id: 'book',
-            label: '单书档案',
-            metric: '《以日为鉴》· 100% 读完 · 4h 34m',
-            caption: '记录入库、开读、读完日期与每日阅读明细。',
-            image: s('stats-book.webp'),
-            imageAlt: '单书阅读统计详情页',
-            calloutBadge: '单书详情',
-            calloutText: '阅读时长与完读状态可通过 WebDAV 在电脑与手机间自动同步。',
-          },
-          {
-            id: 'all',
-            label: '累计总览',
-            metric: '85h 47m · 55 天 · 读完 12 本',
-            caption: '半年日常深度阅读沉淀下来的真实统计。',
-            image: s('stats-all.webp'),
-            imageAlt: '累计阅读统计总览',
-            calloutBadge: '累计总榜',
-            calloutText: '直观展示每本书投入的时间占比。',
-          },
-        ],
-      },
       platforms: {
         id: 'platforms',
         kicker: 'CROSS-PLATFORM',
@@ -568,7 +505,6 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
     },
     nav: {
       showcase: 'Features',
-      stats: 'Stats',
       platforms: 'Platforms',
       docs: 'Docs',
       download: 'Download',
@@ -864,50 +800,6 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         ],
       },
     ],
-    stats: {
-      id: 'stats',
-      num: '05',
-      kicker: 'READING STATISTICS',
-      title: 'Track Every Focused Minute Across Your Library',
-      subtitle:
-        'Automatically pauses after 5 minutes of inactivity, logging your daily reading time, finished books, and long-term milestones.',
-      quote: '"I believe in eating your own dog food—I have already finished over a dozen books with Torto." — bobox',
-      slides: [
-        {
-          id: 'week',
-          label: 'Weekly View',
-          metric: '6h 16m · 7 Days · 19 Books',
-          caption: 'Switch between Week, Month, Year, and All-Time bar charts.',
-          image: s('stats-week.webp'),
-          imageAlt: 'Weekly reading statistics showing 6h 16m and daily bar chart',
-          calloutBadge: 'UI Note (Weekly)',
-          calloutText:
-            'Shows Reading Time (6h 16m), Days Read (7), Books Read (19), and Finished (1) with daily breakdown.',
-        },
-        {
-          id: 'book',
-          label: 'Book Details',
-          metric: '100% Finished · 4h 34m · 26 Highlights',
-          caption: 'Tracks start/finish dates, total time, highlights, and daily logs per book.',
-          image: s('stats-book.webp'),
-          imageAlt: 'Single-book reading statistics and daily log',
-          calloutBadge: 'UI Note (Book Log)',
-          calloutText:
-            'Displays Total Time (4h 34m), Reading Days (8), Highlights (26), milestone dates, and daily sessions.',
-        },
-        {
-          id: 'all',
-          label: 'All-Time Totals',
-          metric: '85h 47m · 55 Days · 12 Finished',
-          caption: 'Half a year of daily reading tracked across 82 books.',
-          image: s('stats-all.webp'),
-          imageAlt: 'All-time reading stats showing 85h 47m and 12 finished books',
-          calloutBadge: 'UI Note (All-Time)',
-          calloutText:
-            'All-time totals: 85h 47m across 55 reading days, 82 books opened, and 12 finished.',
-        },
-      ],
-    },
     platforms: {
       id: 'platforms',
       kicker: 'CROSS-PLATFORM',

@@ -1,6 +1,7 @@
 ---
 import '../styles/landing.css';
 import { getLandingContent, type Lang } from '../data/landing';
+import { fetchLatestReleaseBuildTime } from '../data/release';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
 import ScrollyChapter from './ScrollyChapter.astro';
@@ -12,13 +13,14 @@ export interface Props {
 const { lang } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const t = getLandingContent(lang, base);
+const latestRelease = await fetchLatestReleaseBuildTime();
+const initialTag = latestRelease?.tagName || '';
 const homeHref = lang === 'zh' ? base : `${base}en/`;
 const docsHref = lang === 'zh' ? `${base}docs/` : `${base}en/docs/`;
 const downloadHref = lang === 'zh' ? `${base}download/` : `${base}en/download/`;
 const langSwitchHref = lang === 'zh' ? `${base}en/` : base;
 const year = String(new Date().getFullYear());
 const footerCopy = t.footer.copy.replace('{year}', year);
-const firstStat = t.stats.slides[0];
 ---
 
 <!doctype html>
@@ -76,7 +78,6 @@ const firstStat = t.stats.slides[0];
       showProgress={true}
       links={[
         { label: t.nav.showcase, href: '#showcase' },
-        { label: t.nav.stats, href: '#stats' },
         { label: t.nav.platforms, href: '#platforms' },
         { label: t.nav.docs, href: docsHref },
       ]}
@@ -93,8 +94,11 @@ const firstStat = t.stats.slides[0];
                 id="hero-release-badge"
                 href={downloadHref}
                 class="hero-release-pill"
-                hidden
-              ></a>
+                data-current-tag={initialTag}
+                hidden={!initialTag}
+              >
+                {initialTag}
+              </a>
             </div>
 
             <h1 class="hero-title">
@@ -166,90 +170,6 @@ const firstStat = t.stats.slides[0];
           />
         ))
       }
-
-      <section class="chapter stats-section" id={t.stats.id} data-chapter={t.stats.num}>
-        <div class="container">
-          <header class="chapter-header">
-            <div class="chapter-eyebrow">
-              <span class="chapter-num">{t.stats.num}</span>
-              <span class="chapter-kicker">{t.stats.kicker}</span>
-            </div>
-            <h2 class="chapter-title">{t.stats.title}</h2>
-            <p class="chapter-subtitle">{t.stats.subtitle}</p>
-            <blockquote class="stats-quote">{t.stats.quote}</blockquote>
-          </header>
-
-          <div class="stats-showcase" data-stats-showcase>
-            <div class="stats-tabs" role="tablist" aria-label={t.stats.title}>
-              {
-                t.stats.slides.map((slide, idx) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    id={`stat-tab-${slide.id}`}
-                    class:list={['stat-tab', idx === 0 && 'is-active']}
-                    aria-selected={idx === 0 ? 'true' : 'false'}
-                    data-stat-tab={idx}
-                    data-stat-caption={slide.caption}
-                    data-stat-badge={slide.calloutBadge}
-                    data-stat-text={slide.calloutText}
-                  >
-                    <span class="stat-tab-label">{slide.label}</span>
-                    <span class="stat-tab-metric">{slide.metric}</span>
-                  </button>
-                ))
-              }
-            </div>
-
-            <div class="stage-frame stats-frame">
-              <div class="stage-chrome">
-                <div class="chrome-left">
-                  <span class="chrome-dots" aria-hidden="true">
-                    <i></i><i></i><i></i>
-                  </span>
-                  <span class="stage-counter" data-stat-caption-bar>
-                    {firstStat.caption}
-                  </span>
-                </div>
-                <div class="chrome-right">
-                  <button
-                    type="button"
-                    class="stage-zoom-btn"
-                    data-stat-zoom
-                    aria-label={t.ui.zoomHint}
-                    title={t.ui.zoomHint}
-                  >
-                    <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                      <path d="M12.5 3.5h4v4M7.5 16.5h-4v-4M16.5 3.5l-5 5M3.5 16.5l5-5" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                    <span>{t.ui.zoomHint}</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="stage-viewport stats-viewport" data-stat-viewport>
-                {
-                  t.stats.slides.map((slide, idx) => (
-                    <img
-                      class:list={['stage-img', idx === 0 && 'is-active']}
-                      data-stat-img={idx}
-                      src={slide.image}
-                      alt={slide.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ))
-                }
-              </div>
-
-              <div class="stage-callout">
-                <span class="callout-badge" data-stat-badge>{firstStat.calloutBadge}</span>
-                <p class="callout-text" data-stat-text>{firstStat.calloutText}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section class="chapter platforms-section" id={t.platforms.id}>
         <div class="container">
@@ -668,65 +588,34 @@ const firstStat = t.stats.slides[0];
           { passive: true }
         );
 
-        // 4. Stats 3-slide switcher
-        var statsShowcase = document.querySelector('[data-stats-showcase]');
-        if (statsShowcase) {
-          var statTabs = Array.prototype.slice.call(statsShowcase.querySelectorAll('[data-stat-tab]'));
-          var statImgs = Array.prototype.slice.call(statsShowcase.querySelectorAll('[data-stat-img]'));
-          var statCaptionBar = statsShowcase.querySelector('[data-stat-caption-bar]');
-          var statBadge = statsShowcase.querySelector('[data-stat-badge]');
-          var statText = statsShowcase.querySelector('[data-stat-text]');
-          var statViewport = statsShowcase.querySelector('[data-stat-viewport]');
-          var statZoom = statsShowcase.querySelector('[data-stat-zoom]');
-
-          function activateStat(idx) {
-            var tab = statTabs[idx];
-            if (!tab) return;
-            statTabs.forEach(function (t, i) {
-              var on = i === idx;
-              t.classList.toggle('is-active', on);
-              t.setAttribute('aria-selected', on ? 'true' : 'false');
-            });
-            statImgs.forEach(function (img, i) {
-              img.classList.toggle('is-active', i === idx);
-            });
-            if (statCaptionBar) {
-              statCaptionBar.textContent = tab.getAttribute('data-stat-caption') || '';
-            }
-            if (statBadge) {
-              statBadge.textContent = tab.getAttribute('data-stat-badge') || '';
-            }
-            if (statText) {
-              statText.textContent = tab.getAttribute('data-stat-text') || '';
-            }
-          }
-
-          statTabs.forEach(function (tab, idx) {
-            tab.addEventListener('click', function () {
-              activateStat(idx);
-            });
-          });
-
-          function openStatLightbox() {
-            var activeImg = statsShowcase.querySelector('.stage-img.is-active');
-            if (!activeImg) return;
-            openLightbox(
-              activeImg.getAttribute('src'),
-              activeImg.getAttribute('alt'),
-              statText ? statText.textContent : activeImg.alt
-            );
-          }
-          if (statZoom) statZoom.addEventListener('click', openStatLightbox);
-          if (statViewport) statViewport.addEventListener('click', openStatLightbox);
-        }
-
-        // 5. Gentle live version badge from unified TortoTech/torto Releases
+        // 4. Live version badge sync (GitHub API + Gitee API fallback)
         var heroBadgeEl = document.getElementById('hero-release-badge');
         if (heroBadgeEl) {
-          var CACHE_KEY = 'torto-latest-tag-v1';
+          var CACHE_KEY = 'torto-latest-tag-v2';
+          function parseVer(tag) {
+            return String(tag || '')
+              .replace(/^v/i, '')
+              .split('.')
+              .map(function (n) {
+                return parseInt(n, 10) || 0;
+              });
+          }
+          function isNewerOrEqual(nextTag, curTag) {
+            if (!curTag) return true;
+            var a = parseVer(nextTag);
+            var b = parseVer(curTag);
+            for (var i = 0; i < 3; i++) {
+              if ((a[i] || 0) > (b[i] || 0)) return true;
+              if ((a[i] || 0) < (b[i] || 0)) return false;
+            }
+            return true;
+          }
           function showTag(tag) {
             if (!tag) return;
+            var cur = heroBadgeEl.getAttribute('data-current-tag') || '';
+            if (!isNewerOrEqual(tag, cur)) return;
             heroBadgeEl.textContent = tag;
+            heroBadgeEl.setAttribute('data-current-tag', tag);
             heroBadgeEl.removeAttribute('hidden');
           }
           var cached = null;
@@ -745,7 +634,15 @@ const firstStat = t.stats.slides[0];
               headers: { Accept: 'application/vnd.github+json' },
             })
               .then(function (r) {
-                return r.ok ? r.json() : null;
+                if (!r.ok) throw new Error('gh');
+                return r.json();
+              })
+              .catch(function () {
+                return fetch('https://gitee.com/api/v5/repos/TortoTech/torto/releases/latest', {
+                  headers: { Accept: 'application/json' },
+                }).then(function (r) {
+                  return r.ok ? r.json() : null;
+                });
               })
               .then(function (rel) {
                 if (rel && rel.tag_name) {

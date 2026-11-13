@@ -1,7 +1,8 @@
 ---
 import '../styles/landing.css';
-import { getDownloadContent } from '../data/download';
+import { getDownloadContent, type DownloadPackage } from '../data/download';
 import { getLandingContent, type Lang } from '../data/landing';
+import { fetchLatestReleaseBuildTime } from '../data/release';
 import SiteNav from './SiteNav.astro';
 import SiteFooter from './SiteFooter.astro';
 
@@ -21,8 +22,37 @@ const d = getDownloadContent(lang, base);
 const landingT = getLandingContent(lang, base);
 const footerCopy = landingT.footer.copy.replace('{year}', String(new Date().getFullYear()));
 
-const desktopPackages = d.packages.filter((p) => p.group === 'desktop');
-const mobilePackages = d.packages.filter((p) => p.group === 'mobile');
+const initialRelease = await fetchLatestReleaseBuildTime();
+const initialTag = initialRelease?.tagName || '';
+
+function resolvePkg(pkg: DownloadPackage) {
+  const assets = initialRelease?.assets || [];
+  const asset = assets.find((a) => a.name.endsWith(pkg.match));
+  const shaAsset = pkg.shaMatch ? assets.find((a) => a.name.endsWith(pkg.shaMatch!)) : undefined;
+  return {
+    ...pkg,
+    version: initialTag || d.versionLoading,
+    sizeMb: asset?.sizeMb || '',
+    href: asset?.url || d.releasesUrl,
+    shaHref: shaAsset?.url || d.releasesUrl,
+    hasSha: Boolean(shaAsset?.url),
+  };
+}
+
+const packageGroups = [
+  {
+    title: d.desktopHeading,
+    sub: '',
+    gridClass: 'dl-grid-desktop',
+    items: d.packages.filter((p) => p.group === 'desktop').map(resolvePkg),
+  },
+  {
+    title: d.mobileHeading,
+    sub: d.mobileSub,
+    gridClass: 'dl-grid-mobile',
+    items: d.packages.filter((p) => p.group === 'mobile').map(resolvePkg),
+  },
+];
 ---
 
 <!doctype html>
@@ -96,7 +126,7 @@ const mobilePackages = d.packages.filter((p) => p.group === 'mobile');
                 rel="noopener noreferrer"
               >
                 <span>GitHub Releases</span>
-                <span class="dl-live-tag" id="dl-live-tag"></span>
+                <span class="dl-live-tag" id="dl-live-tag" data-current-tag={initialTag}>{initialTag}</span>
               </a>
               <a
                 href={d.mirrorUrl}
@@ -113,90 +143,54 @@ const mobilePackages = d.packages.filter((p) => p.group === 'mobile');
 
       <section class="dl-section" id="dl-catalog" data-recommended-label={d.recommendedLabel}>
         <div class="container">
-          <div class="dl-group">
-            <h2 class="dl-group-title">{d.desktopHeading}</h2>
-            <div class="dl-grid dl-grid-desktop">
-              {
-                desktopPackages.map((pkg) => (
-                  <article
-                    class="dl-card"
-                    data-pkg-id={pkg.id}
-                    data-match={pkg.match}
-                    data-sha-match={pkg.shaMatch || ''}
-                  >
-                    <div class="dl-card-top">
-                      <span class="dl-version">{d.versionLoading}</span>
-                      <span class="dl-size" hidden></span>
-                    </div>
-                    <h3 class="dl-card-title">{pkg.name}</h3>
-                    <p class="dl-card-hint">{pkg.hint}</p>
-                    <div class="dl-card-actions">
-                      <a
-                        href={d.releasesUrl}
-                        class="btn btn-primary dl-btn"
-                        target="_blank"
-                        rel="noopener noreferrer"
+          {
+            packageGroups.map((group) => (
+              <div class="dl-group">
+                <h2 class="dl-group-title">{group.title}</h2>
+                {group.sub && <p class="dl-group-sub">{group.sub}</p>}
+                <div class={`dl-grid ${group.gridClass}`}>
+                  {
+                    group.items.map((pkg) => (
+                      <article
+                        class="dl-card"
+                        data-pkg-id={pkg.id}
+                        data-match={pkg.match}
+                        data-sha-match={pkg.shaMatch || ''}
                       >
-                        {d.dlBtn}
-                      </a>
-                      <a
-                        href={d.releasesUrl}
-                        class="sha-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        hidden
-                      >
-                        {d.shaLabel}
-                      </a>
-                    </div>
-                  </article>
-                ))
-              }
-            </div>
-          </div>
-
-          <div class="dl-group">
-            <h2 class="dl-group-title">{d.mobileHeading}</h2>
-            <p class="dl-group-sub">{d.mobileSub}</p>
-            <div class="dl-grid dl-grid-mobile">
-              {
-                mobilePackages.map((pkg) => (
-                  <article
-                    class="dl-card"
-                    data-pkg-id={pkg.id}
-                    data-match={pkg.match}
-                    data-sha-match={pkg.shaMatch || ''}
-                  >
-                    <div class="dl-card-top">
-                      <span class="dl-version">{d.versionLoading}</span>
-                      <span class="dl-size" hidden></span>
-                    </div>
-                    <h3 class="dl-card-title">{pkg.name}</h3>
-                    <p class="dl-card-hint">{pkg.hint}</p>
-                    <div class="dl-card-actions">
-                      <a
-                        href={d.releasesUrl}
-                        class="btn btn-primary dl-btn"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {d.dlBtn}
-                      </a>
-                      <a
-                        href={d.releasesUrl}
-                        class="sha-link"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        hidden
-                      >
-                        {d.shaLabel}
-                      </a>
-                    </div>
-                  </article>
-                ))
-              }
-            </div>
-          </div>
+                        <div class="dl-card-top">
+                          <span class="dl-version">{pkg.version}</span>
+                          <span class="dl-size" hidden={!pkg.sizeMb}>
+                            {pkg.sizeMb}
+                          </span>
+                        </div>
+                        <h3 class="dl-card-title">{pkg.name}</h3>
+                        <p class="dl-card-hint">{pkg.hint}</p>
+                        <div class="dl-card-actions">
+                          <a
+                            href={pkg.href}
+                            class="btn btn-primary dl-btn"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            {d.dlBtn}
+                          </a>
+                          <a
+                            href={pkg.shaHref}
+                            class="sha-link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            hidden={!pkg.hasSha}
+                          >
+                            {d.shaLabel}
+                          </a>
+                        </div>
+                      </article>
+                    ))
+                  }
+                </div>
+              </div>
+            ))
+          }
 
           <div class="dl-panel">
             <h2>{d.shortcutsTitle}</h2>
@@ -282,12 +276,40 @@ const mobilePackages = d.packages.filter((p) => p.group === 'mobile');
           card.prepend(badge);
         });
 
-        function applyReleaseData(data) {
-          var liveTag = document.getElementById('dl-live-tag');
-          if (liveTag && data && data.tag_name) {
-            liveTag.textContent = data.tag_name;
+        var liveTag = document.getElementById('dl-live-tag');
+        var currentTag = (liveTag && liveTag.getAttribute('data-current-tag')) || '';
+
+        function parseVer(tag) {
+          return String(tag || '')
+            .replace(/^v/i, '')
+            .split('.')
+            .map(function (n) {
+              return parseInt(n, 10) || 0;
+            });
+        }
+
+        function isNewerOrEqual(nextTag, curTag) {
+          if (!curTag) return true;
+          var a = parseVer(nextTag);
+          var b = parseVer(curTag);
+          for (var i = 0; i < 3; i++) {
+            if ((a[i] || 0) > (b[i] || 0)) return true;
+            if ((a[i] || 0) < (b[i] || 0)) return false;
           }
-          var assets = (data && data.assets) || [];
+          return true;
+        }
+
+        function applyReleaseData(data) {
+          if (!data || !data.tag_name) return;
+          if (!isNewerOrEqual(data.tag_name, currentTag)) return;
+
+          currentTag = data.tag_name;
+          if (liveTag) {
+            liveTag.textContent = currentTag;
+            liveTag.setAttribute('data-current-tag', currentTag);
+          }
+
+          var assets = data.assets || [];
           var cards = catalog.querySelectorAll('.dl-card');
           cards.forEach(function (card) {
             var match = card.getAttribute('data-match') || '';
@@ -307,8 +329,7 @@ const mobilePackages = d.packages.filter((p) => p.group === 'mobile');
               : null;
 
             if (versionEl) {
-              versionEl.textContent =
-                data && data.tag_name ? data.tag_name : versionFallback;
+              versionEl.textContent = currentTag || versionFallback;
             }
             if (asset) {
               if (btnEl && asset.browser_download_url) {
@@ -327,12 +348,13 @@ const mobilePackages = d.packages.filter((p) => p.group === 'mobile');
         }
 
         function applyFallback() {
+          if (currentTag) return;
           catalog.querySelectorAll('.dl-version').forEach(function (el) {
             el.textContent = versionFallback;
           });
         }
 
-        var CACHE_KEY = 'torto-latest-release-v1';
+        var CACHE_KEY = 'torto-latest-release-v2';
         var cached = null;
         try {
           var raw = sessionStorage.getItem(CACHE_KEY);
@@ -350,14 +372,24 @@ const mobilePackages = d.packages.filter((p) => p.group === 'mobile');
               if (!r.ok) throw new Error('HTTP ' + r.status);
               return r.json();
             })
+            .catch(function () {
+              return fetch('https://gitee.com/api/v5/repos/TortoTech/torto/releases/latest', {
+                headers: { Accept: 'application/json' },
+              }).then(function (r) {
+                if (!r.ok) throw new Error('Gitee HTTP ' + r.status);
+                return r.json();
+              });
+            })
             .then(function (data) {
               applyReleaseData(data);
-              try {
-                sessionStorage.setItem(
-                  CACHE_KEY,
-                  JSON.stringify({ ts: Date.now(), data: data })
-                );
-              } catch (e) {}
+              if (data && data.tag_name && isNewerOrEqual(data.tag_name, currentTag)) {
+                try {
+                  sessionStorage.setItem(
+                    CACHE_KEY,
+                    JSON.stringify({ ts: Date.now(), data: data })
+                  );
+                } catch (e) {}
+              }
             })
             .catch(applyFallback);
         }
