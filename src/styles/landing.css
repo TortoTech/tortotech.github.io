@@ -1,4 +1,5 @@
 :root {
+  color-scheme: light;
   --bg: #fcfbf8;
   --bg-elevated: #ffffff;
   --bg-muted: #f4f1ea;
@@ -14,36 +15,12 @@
   --border-strong: #d0cabd;
   --kbd-bg: #f6f4ee;
   --kbd-border: #d8d3c8;
-  --header-bg: rgba(252, 251, 248, 0.86);
+  --header-bg: rgba(252, 251, 248, 0.88);
   --shadow-sm: 0 1px 3px rgba(24, 32, 28, 0.05);
   --shadow-card: 0 8px 24px -8px rgba(24, 32, 28, 0.08), 0 1px 4px rgba(24, 32, 28, 0.04);
-  --shadow-stage: 0 28px 64px -20px rgba(20, 32, 25, 0.16), 0 6px 18px -6px rgba(20, 32, 25, 0.08);
+  --shadow-stage: 0 24px 56px -18px rgba(20, 32, 25, 0.14), 0 6px 18px -6px rgba(20, 32, 25, 0.07);
   --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111513;
-    --bg-elevated: #181e1b;
-    --bg-muted: #1d2420;
-    --bg-stage: #141916;
-    --text: #edf2ee;
-    --text-2: #b4c0b8;
-    --text-muted: #86958c;
-    --accent: #36da83;
-    --accent-hover: #53e496;
-    --accent-soft: rgba(54, 218, 131, 0.13);
-    --accent-border: rgba(54, 218, 131, 0.34);
-    --border: #27302b;
-    --border-strong: #37443d;
-    --kbd-bg: #222a25;
-    --kbd-border: #38443d;
-    --header-bg: rgba(17, 21, 19, 0.86);
-    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-    --shadow-card: 0 10px 28px -8px rgba(0, 0, 0, 0.45);
-    --shadow-stage: 0 30px 68px -18px rgba(0, 0, 0, 0.65);
-  }
 }
 
 *,
@@ -70,7 +47,6 @@ body {
   color: var(--text);
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
 }
 
 body.lightbox-open {
@@ -282,12 +258,6 @@ button {
 .btn-primary:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn-primary {
-    color: #091d12;
-  }
 }
 
 .btn-secondary {
@@ -571,16 +541,16 @@ button {
 
 .scrolly-grid {
   display: grid;
-  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  grid-template-columns: minmax(320px, 410px) minmax(0, 1fr);
   gap: clamp(24px, 3.6vw, 44px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .story-steps {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding-bottom: 56px;
+  gap: 20px;
+  padding-bottom: 0;
 }
 
 .story-step {
@@ -712,7 +682,7 @@ button {
 
 .stage-sticky {
   position: sticky;
-  top: 86px;
+  top: 82px;
 }
 
 .stage-frame {
@@ -822,6 +792,7 @@ button {
 .stage-viewport {
   position: relative;
   aspect-ratio: 1600 / 1132;
+  max-height: calc(100vh - 190px);
   background: var(--bg-stage);
   overflow: hidden;
   cursor: zoom-in;
@@ -1365,12 +1336,6 @@ button {
   color: #ffffff;
   font-size: 11.5px;
   font-weight: 700;
-}
-
-@media (prefers-color-scheme: dark) {
-  .dl-rec-badge {
-    color: #091d12;
-  }
 }
 
 .dl-card-top {

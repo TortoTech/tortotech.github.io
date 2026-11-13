@@ -548,6 +548,11 @@ const firstStat = t.stats.slides[0];
             step.addEventListener('click', function () {
               activateStep(idx);
             });
+            step.addEventListener('mouseenter', function () {
+              if (window.innerWidth > 960 && currentIndex !== idx) {
+                activateStep(idx);
+              }
+            });
             step.addEventListener('keydown', function (e) {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
@@ -624,31 +629,44 @@ const firstStat = t.stats.slides[0];
             });
           }
 
-          if ('IntersectionObserver' in window) {
-            var observer = new IntersectionObserver(
-              function (entries) {
-                var bestIdx = -1;
-                var bestRatio = 0;
-                entries.forEach(function (entry) {
-                  if (entry.isIntersecting && entry.intersectionRatio >= bestRatio) {
-                    bestRatio = entry.intersectionRatio;
-                    bestIdx = Number(entry.target.getAttribute('data-step-index'));
-                  }
-                });
-                if (bestIdx >= 0 && bestIdx !== currentIndex) {
-                  activateStep(bestIdx);
-                }
-              },
-              {
-                rootMargin: '-28% 0px -42% 0px',
-                threshold: [0.1, 0.35, 0.7],
+          chapterEl._syncScrollStep = function () {
+            if (window.innerWidth <= 960 || !steps.length) return;
+            var rect = chapterEl.getBoundingClientRect();
+            if (rect.bottom < 120 || rect.top > window.innerHeight - 120) return;
+            var focalY = window.innerHeight * 0.38;
+            var bestIdx = currentIndex;
+            var bestDist = Infinity;
+            steps.forEach(function (s, idx) {
+              var r = s.getBoundingClientRect();
+              var mid = (r.top + r.bottom) * 0.5;
+              var dist = Math.abs(mid - focalY);
+              if (dist < bestDist) {
+                bestDist = dist;
+                bestIdx = idx;
               }
-            );
-            steps.forEach(function (s) {
-              observer.observe(s);
             });
-          }
+            if (bestIdx !== currentIndex) {
+              activateStep(bestIdx);
+            }
+          };
         });
+
+        var stepScrollPending = false;
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!stepScrollPending) {
+              stepScrollPending = true;
+              window.requestAnimationFrame(function () {
+                stepScrollPending = false;
+                chapters.forEach(function (ch) {
+                  if (typeof ch._syncScrollStep === 'function') ch._syncScrollStep();
+                });
+              });
+            }
+          },
+          { passive: true }
+        );
 
         // 4. Stats 3-slide switcher
         var statsShowcase = document.querySelector('[data-stats-showcase]');
