@@ -1,59 +1,29 @@
 ---
-title: OCR 服务商配置
-description: 为 Torto 的 PDF OCR 功能配置 PaddleOCR 或 MinerU，包含注册与获取 Token 的完整步骤。
+title: PDF 重排与 OCR
+description: 在桌面端选择本地重排或云端 OCR，配置 PaddleOCR 和 MinerU 并在手机上继续阅读。
 ---
 
-Torto 的「PDF OCR / 重排」功能可以把扫描版 PDF 整本识别为可重排、可搜索的文本。该功能依赖云端 OCR 服务，目前支持两家服务商：
+## 先判断是否需要 OCR
 
-| 服务商 | 特点 | 免费额度 |
-| :--- | :--- | :--- |
-| **PaddleOCR**（默认） | 百度飞桨官方服务，适合常规扫描书籍与文档 | 每天 20,000 页免费额度 |
-| **MinerU** | OpenDataLab 出品，擅长公式、表格与多栏复杂排版 | 每天 2,000 页免费解析额度（单次最高 600 页） |
+在电脑上打开 PDF，试着选择并复制一段正文。如果文字完整、顺序正确，先用 **本地重排**。需要看图表位置、印刷页码或原始版面时可以切回原书。
 
-在 Torto 中打开 **设置 → OCR** 即可切换服务商并填写凭据。Token 仅保存在你的设备本地，不会上传到任何第三方服务器。
+扫描件只有图像，或者复制出来的文字明显缺失、错乱时，可以尝试云端 OCR。识别会将相关文档内容发送到所选服务商。请确认文件可以上传，并查看服务商当前的额度、文件限制和计费规则。
 
-识别完成后，OCR 重排结果会通过云同步（WebDAV）共享到你的 Android 设备，手机上无需重复识别即可直接阅读。对于文字型 PDF，Torto 支持无需 OCR 的本地智能重排，可直接过滤页眉页脚进入专注模式。
+## 配置识别服务
 
----
+在桌面端打开 **设置 → PDF OCR**，开启 **正文识别**。选择一个提供商和识别模型。
 
-## PaddleOCR
+| 提供商 | 获取凭据 | 在 Torto 中填写 |
+| --- | --- | --- |
+| PaddleOCR | 登录[飞桨星河社区](https://aistudio.baidu.com/paddleocr/task)，在 API 调用信息中找到访问令牌 | Access Token |
+| MinerU | 登录 [MinerU API 管理](https://mineru.net/apiManage/docs)，创建或复制令牌 | API Token |
 
-PaddleOCR 的云端服务托管在[飞桨星河社区](https://aistudio.baidu.com/paddleocr/task)（AI Studio），每个注册用户都能获得专属的 API 地址和访问令牌，享有每天 20,000 页的充裕免费额度。
+使用所选服务商对应的令牌。Torto 已内置服务地址。令牌保存在本机，用于向服务商验证请求，请勿在反馈中附上令牌或包含令牌的截图。
 
-### 注册与获取 Token
+## 识别后如何阅读
 
-1. 打开 [PaddleOCR 星河社区任务页](https://aistudio.baidu.com/paddleocr/task)，使用百度账号登录（没有账号先注册）。
-2. 点击页面左上角的 **「API」** 按钮。
-3. 在弹出的 API 调用示例中找到 **PaddleOCR-VL**，复制 **TOKEN**——40 位十六进制字符的星河社区访问令牌。（页面同时会显示专属 API_URL，Torto 已内置服务地址，无需填写。）
+1. 打开 PDF，在阅读页选择 OCR 识别。大文件需要等待处理完成。
+2. 选择重排结果，即可调整字号，或开启[专注模式](../focus-mode/)。
+3. 需要换设备时，先在电脑上完成 [WebDAV 同步](../cloud-storage/)，再在手机或平板上同步同一本书及重排结果。
 
-### 在 Torto 中配置
-
-1. 打开 **设置 → OCR**，服务商选择 **PaddleOCR**。
-2. 将上面复制的 **TOKEN** 填入「Access Token」。
-3. 选择模型，默认 `PaddleOCR-VL-1.6`，另有 `PaddleOCR-VL-1.5`、`PaddleOCR-VL` 可选。
-4. 打开任意扫描版 PDF，使用「OCR」功能即可开始识别；识别结果会缓存在本地，可在「原版 / 重排」视图间切换。
-
----
-
-## MinerU
-
-[MinerU](https://mineru.net) 是 OpenDataLab 推出的智能文档解析服务，对多栏排版、表格、公式的识别效果较好。
-
-### 注册与获取 Token
-
-1. 打开 [mineru.net](https://mineru.net)，注册并登录账号。
-2. 进入 **用户中心 → API 管理**（或直接访问 [API 管理页面](https://mineru.net/apiManage/docs)），申请并创建 **API Token**。
-3. 复制生成的 Token 并妥善保存。
-
-### 在 Torto 中配置
-
-1. 打开 **设置 → OCR**，服务商选择 **MinerU**。
-2. 将复制的 Token 填入「API Token」（API 地址已内置，无需填写）。
-3. 选择模型：`vlm`（默认，效果好）或 `pipeline`（速度快）。
-
----
-
-## 常见问题
-
-**OCR 任务一直排队或失败？**
-先检查 Token 是否填错或过期；PaddleOCR 请确认免费额度是否充足。网络环境需要能正常访问对应的 API 域名。
+如果识别失败，先检查令牌与提供商是否匹配、令牌是否过期，以及文件大小和页数是否超出服务商限制。切换提供商时要同时更换令牌。

@@ -1,6 +1,6 @@
 ---
 import '../styles/landing.css';
-import { getDownloadContent, type DownloadPackage } from '../data/download';
+import { appleLinks, linuxFormats, getDownloadContent, type DownloadPackage } from '../data/download';
 import { getLandingContent, type Lang } from '../data/landing';
 import { fetchLatestReleaseBuildTime } from '../data/release';
 import SiteNav from './SiteNav.astro';
@@ -49,6 +49,7 @@ const packageGroups = [
   {
     title: d.mobileHeading,
     sub: d.mobileSub,
+    mobile: true,
     gridClass: 'dl-grid-mobile',
     items: d.packages.filter((p) => p.group === 'mobile').map(resolvePkg),
   },
@@ -149,6 +150,26 @@ const packageGroups = [
                 <h2 class="dl-group-title">{group.title}</h2>
                 {group.sub && <p class="dl-group-sub">{group.sub}</p>}
                 <div class={`dl-grid ${group.gridClass}`}>
+                  {group.mobile && (
+                    <>
+                      <article class="dl-card" data-platform="ios">
+                        <span class="dl-version dl-card-top">iOS / iPadOS 18+</span>
+                        <h3 class="dl-card-title">iPhone &amp; iPad</h3>
+                        <p class="dl-card-hint">{zh ? '通过 App Store 安装正式版。可用性取决于你的商店地区。' : 'Install the stable version from the App Store where available.'}</p>
+                        <div class="dl-card-actions">
+                          <a href={appleLinks.store} class="btn btn-primary">App Store ↗</a>
+                        </div>
+                      </article>
+                      <article class="dl-card">
+                        <span class="dl-version dl-card-top">iOS / iPadOS 18+</span>
+                        <h3 class="dl-card-title">{zh ? 'TestFlight 公开测试' : 'TestFlight public beta'}</h3>
+                        <p class="dl-card-hint">{zh ? '先安装 TestFlight，再打开邀请链接加入测试。测试版和正式版可能不同步。' : 'Install TestFlight, then open the invitation. The available build may differ from the App Store version.'}</p>
+                        <div class="dl-card-actions">
+                          <a href={appleLinks.beta} class="btn btn-secondary">{zh ? '加入测试' : 'Join the beta'} ↗</a>
+                        </div>
+                      </article>
+                    </>
+                  )}
                   {
                     group.items.map((pkg) => (
                       <article
@@ -191,6 +212,37 @@ const packageGroups = [
               </div>
             ))
           }
+
+          <div class="dl-group" id="linux">
+            <h2 class="dl-group-title">{zh ? 'Linux 预览版' : 'Linux preview'}</h2>
+            <p class="dl-group-sub">
+              {zh ? '仅在 GitHub 发布。Ubuntu 和 Debian 选 DEB，Fedora 选 RPM。运行 uname -m 查看架构。' : 'GitHub only. Choose DEB for Ubuntu or Debian and RPM for Fedora. Run uname -m to check your CPU.'}
+              {' '}<a href="https://github.com/TortoTech/torto/blob/main/docs/linux.md">{zh ? '安装说明' : 'Installation guide'} ↗</a>
+            </p>
+            <div class="dl-grid dl-grid-desktop">
+              {['amd64', 'arm64'].map((arch) => {
+                const prefix = '-linux-' + arch + '.';
+                const sha = initialRelease?.assets.find(a => a.name.endsWith(prefix + 'sha256'));
+                return (
+                  <article class="dl-card" data-platform={arch}>
+                    <div class="dl-card-top">
+                      <span class="dl-version">{initialTag || 'GitHub'}</span>
+                      <a class="sha-link" data-linux-file={prefix + 'sha256'} href={sha?.url || d.releasesUrl} hidden={!sha}>SHA-256</a>
+                    </div>
+                    <h3 class="dl-card-title">{arch === 'amd64' ? 'x86_64 (amd64)' : 'ARM64 (aarch64)'}</h3>
+                    <div class="dl-card-actions">
+                      {linuxFormats.map(format => {
+                        const file = initialRelease?.assets.find(a => a.name.endsWith(prefix + format));
+                        return <a class="sha-link" data-linux-file={prefix + format} href={file?.url || d.releasesUrl}>
+                          {format === 'deb' || format === 'rpm' ? format.toUpperCase() : format}
+                        </a>;
+                      })}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
 
           <div class="dl-panel">
             <h2>{d.shortcutsTitle}</h2>
@@ -250,6 +302,12 @@ const packageGroups = [
           if (/Android/i.test(ua)) {
             return /(x86_64|amd64)/i.test(ua) ? 'android-x86_64.apk' : 'android-arm64-v8a.apk';
           }
+          if (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+          if (/Linux/i.test(ua)) {
+            if (/arm64|aarch64/i.test(ua)) return 'arm64';
+            if (/x86_64|amd64/i.test(ua)) return 'amd64';
+            return null;
+          }
           if (/Windows/i.test(ua)) {
             return '-x86_64.msi';
           }
@@ -267,7 +325,8 @@ const packageGroups = [
 
         detectMatch().then(function (matchSuffix) {
           if (!matchSuffix) return;
-          var card = catalog.querySelector('.dl-card[data-match="' + matchSuffix + '"]');
+          var card = catalog.querySelector('.dl-card[data-platform="' + matchSuffix + '"]') ||
+            catalog.querySelector('.dl-card[data-match="' + matchSuffix + '"]');
           if (!card) return;
           card.classList.add('recommended');
           var badge = document.createElement('span');
@@ -310,7 +369,25 @@ const packageGroups = [
           }
 
           var assets = data.assets || [];
-          var cards = catalog.querySelectorAll('.dl-card');
+          // Linux builds are only published on GitHub. Keep their own version
+          // when falling back to the Gitee mirror or waiting for the next build.
+          catalog.querySelectorAll('#linux .dl-card').forEach(function (card) {
+            var links = Array.from(card.querySelectorAll('[data-linux-file]'));
+            var files = links.map(function (link) {
+              return assets.find(function (a) {
+                return a && a.name === 'Torto-' + currentTag.replace(/^v/, '') + link.dataset.linuxFile &&
+                  a.browser_download_url && a.browser_download_url.startsWith('https://github.com/TortoTech/torto/releases/download/');
+              });
+            });
+            // Keep packages and their checksum on the same release while assets upload.
+            if (!files.every(Boolean)) return;
+            links.forEach(function (link, i) {
+              link.href = files[i].browser_download_url;
+              link.hidden = false;
+            });
+            card.querySelector('.dl-version').textContent = currentTag;
+          });
+          var cards = catalog.querySelectorAll('.dl-card[data-match]');
           cards.forEach(function (card) {
             var match = card.getAttribute('data-match') || '';
             var shaMatch = card.getAttribute('data-sha-match') || '';
@@ -328,7 +405,7 @@ const packageGroups = [
                 })
               : null;
 
-            if (versionEl) {
+            if (versionEl && asset) {
               versionEl.textContent = currentTag || versionFallback;
             }
             if (asset) {
@@ -349,7 +426,7 @@ const packageGroups = [
 
         function applyFallback() {
           if (currentTag) return;
-          catalog.querySelectorAll('.dl-version').forEach(function (el) {
+          catalog.querySelectorAll('[data-match] .dl-version').forEach(function (el) {
             el.textContent = versionFallback;
           });
         }

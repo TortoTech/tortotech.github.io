@@ -1323,6 +1323,20 @@ button {
   color: var(--text-2);
 }
 
+.dl-card [hidden] {
+  display: none;
+}
+
+#linux .dl-card-title {
+  margin-bottom: 18px;
+}
+
+.dl-group-sub a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .sha-link:hover {
   border-color: var(--accent);
   color: var(--accent);

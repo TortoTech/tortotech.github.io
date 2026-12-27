@@ -18,7 +18,7 @@ export default defineConfig({
         en: 'Torto Reader',
       },
       description:
-        'A local-first ebook reader for ADHD and STEM literature on Windows, macOS and Android.',
+        'A local-first ebook reader for ADHD and STEM literature on Windows, macOS, Linux, Android, iPhone and iPad.',
       logo: {
         src: './public/images/logo.svg',
         alt: 'Torto',
@@ -42,19 +42,29 @@ export default defineConfig({
           translations: { en: 'Guides' },
           items: [
             {
-              label: 'OCR 服务商配置',
-              translations: { en: 'OCR Providers' },
-              slug: 'guides/ocr-providers',
+              label: '开始使用',
+              translations: { en: 'Get started' },
+              slug: 'docs',
             },
             {
-              label: '云盘服务商配置',
-              translations: { en: 'Cloud Storage Providers' },
-              slug: 'guides/cloud-storage',
+              label: '翻页、排版和主题',
+              translations: { en: 'Page turning, layout and themes' },
+              slug: 'guides/reading-layout',
             },
             {
               label: '专注模式',
               translations: { en: 'Focus Mode' },
               slug: 'guides/focus-mode',
+            },
+            {
+              label: 'PDF 重排与 OCR',
+              translations: { en: 'PDF reflow and OCR' },
+              slug: 'guides/ocr-providers',
+            },
+            {
+              label: 'WebDAV 同步',
+              translations: { en: 'WebDAV sync' },
+              slug: 'guides/cloud-storage',
             },
           ],
         },

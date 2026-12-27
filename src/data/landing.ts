@@ -124,7 +124,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       meta: {
         title: 'Torto 小龟阅读 — 为 ADHD 与理工科文献而生的原生电子书阅读器',
         description:
-          'Torto（小龟阅读）是一款轻量原生的跨平台电子书阅读器，专为 ADHD 专注阅读与理工科文献设计，支持按段聚焦、按句拆读、Typst 排版、公式符号说明、表格转图表与随段 AI 伴读。',
+          'Torto（小龟阅读）是一款轻量原生的跨平台电子书阅读器，专为 ADHD 专注阅读与理工科文献设计，支持按段聚焦、按句拆读、中英文排版、公式符号说明、表格转图表与随段 AI 伴读。',
       },
       nav: {
         showcase: '功能亮点',
@@ -134,11 +134,11 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         langSwitch: 'English',
       },
       hero: {
-        badge: '开源免费 · Windows · macOS · Android',
+        badge: '开源免费 · Windows · macOS · Linux · Android · iOS',
         titlePrefix: '为 ADHD 与理工科文献而生的',
         titleHighlight: '原生电子书阅读器',
         lead:
-          '不套壳浏览器，视线不再乱跳。用舒适的 Typst 排版与按段聚焦稳住注意力，让公式推导、图表对照、文内脚注和 AI 伴读都触手可及。',
+          '逐段阅读时，当前段落停在视线中央。遇到脚注、图表或公式，就在原文旁展开，也可以选中一段向 AI 提问。',
         ctaPrimary: '免费下载',
         ctaSecondary: '浏览功能演示',
         ctaDocs: '使用文档',
@@ -162,29 +162,29 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           id: 'showcase',
           num: '01',
           kicker: 'SPEED & TYPOGRAPHY',
-          title: '打开即读：轻快性能与舒适排版',
+          title: '从书架到阅读页',
           subtitle:
-            '原生引擎打造，百本藏书与大部头专著秒开；内置 Typst 排版算法，中英文都能呈现印刷级版面。',
+            '导入一个文件夹，找到想读的书。保留原书设计，或用自己的字号、字体和阅读主题。',
           steps: [
             {
               id: 'native-shelf',
-              title: '清爽本地书架，百本藏书秒开',
+              title: '一次导入整个文件夹',
               summary:
-                '直观展示封面、阅读进度与完读标记，支持全库搜索与方向键选书，不占内存。',
+                '点击书架的「+」，选择「从文件夹导入」。勾选格式后，Torto 会递归导入子文件夹里匹配的书籍。',
               keyHints: ['↑ ↓', 'Enter', 'Ctrl + O'],
               image: s('shelf-library.webp'),
               imageAlt: 'Torto 本地封面书架界面',
               calloutBadge: '本地书架',
-              calloutText: '顶栏集成本地搜索、导入、阅读统计与云同步入口。',
+              calloutText: '单击在当前窗口阅读。按住 Shift 单击或用鼠标中键，可以同时对照两本书。',
             },
             {
               id: 'typst-en',
-              title: 'Typst 排版算法，英文断词匀称自然',
+              title: '英文断词与两端对齐',
               summary:
                 '采用全局断行优化与英文自动连字符（Hyphenation），消除单词间距忽大忽小的割裂感。',
-              keyHints: ['Ctrl + ,'],
+              keyHints: ['设置排版 → 布局'],
               image: s('typst-en.webp'),
-              imageAlt: '英文书籍的 Typst 两端对齐与断词排版效果',
+              imageAlt: '英文书籍的两端对齐与断词排版效果',
               calloutBadge: '英文排版',
               calloutText: '行宽与词距均匀舒适，文内图表与文献编号自动变为可点击链接。',
             },
@@ -193,7 +193,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
               title: '中文标点挤压与中西混排优化',
               summary:
                 '精细处理中文避头尾、标点挤压与中西文混排间距，一键统一全书字号与行距。',
-              keyHints: ['Ctrl + ,'],
+              keyHints: ['设置排版 → 布局'],
               image: s('typst-zh.webp'),
               imageAlt: '中英文混排阅读效果',
               calloutBadge: '中文混排',
@@ -201,14 +201,13 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
             },
             {
               id: 'font-by-lang',
-              title: '中英文书籍分别设置专属字体',
-              summary:
-                '可为中文书、外文书和代码块分别指定最搭的字体组合，看不同语种无需反复手动切换。',
-              keyHints: ['设置 → 排版'],
+              title: '调好字号，保存阅读主题',
+              summary: '在阅读页打开排版面板，切换到「字体」调整字号和字体。可将喜欢的设置保存为主题，在其他书中复用。',
+              keyHints: ['排版 → 字体', '主题'],
               image: s('font-settings.webp'),
-              imageAlt: '按语种分别配置主字体、混排字体与代码字体',
-              calloutBadge: '分语种字体',
-              calloutText: '例如中文书用「霞鹜文楷 + Literata」，英文书直接用 Literata。',
+              imageAlt: '阅读页的字体面板与字号滑块',
+              calloutBadge: '阅读主题',
+              calloutText: '从上次离开的标签页继续调整。字号滑块上的灰点标出默认值。',
             },
           ],
         },
@@ -216,7 +215,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           id: 'focus-adhd',
           num: '02',
           kicker: 'FOCUS MODE FOR ADHD',
-          title: '专为 ADHD 设计：按段聚焦，全键盘不离手',
+          title: '专注模式，逐段阅读',
           subtitle:
             '每次只聚焦一个自然段落，视线固定在屏幕舒适区；高亮、批注、拆句只需按一下数字键。',
           steps: [
@@ -224,20 +223,20 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
               id: 'focus-styles',
               title: '视线居中锚定，两种聚焦样式可选',
               summary:
-                '上下键逐段推进，彻底告别翻页后重找起读行的困扰；支持「淡化周边」与「背景高亮」两种样式。',
+                '用上下键逐段阅读。在「设置排版 → 布局」中切换「周边淡化」和「背景高亮」。',
               keyHints: ['↑ / ↓', '滚轮'],
               image: s('focus-dim.webp'),
-              imageAlt: '专注模式：淡化周边段落聚焦当前段',
+              imageAlt: '专注模式：周边淡化段落聚焦当前段',
               calloutBadge: '聚焦样式',
-              calloutText: '点击上方按钮可切换对比「淡化周边」与「背景高亮」效果。',
+              calloutText: '点击上方按钮可切换对比「周边淡化」与「背景高亮」效果。',
               variants: [
                 {
                   id: 'dim',
-                  label: '淡化周边',
+                  label: '周边淡化',
                   image: s('focus-dim.webp'),
-                  imageAlt: '专注模式：淡化周边非激活段落',
-                  calloutBadge: '淡化周边',
-                  calloutText: '当前段落与小节标题保持清晰，其余段落柔化退后。',
+                  imageAlt: '专注模式：周边淡化非激活段落',
+                  calloutBadge: '周边淡化',
+                  calloutText: '当前段落保持清晰，其他段落和标题淡化。',
                 },
                 {
                   id: 'highlight',
@@ -366,7 +365,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           kicker: 'AI READING COMPANION',
           title: '紧扣原文的双模 AI 伴读：问得准、跳得回',
           subtitle:
-            '不用来回复制粘贴。无论随段快问还是全书总结，AI 回答都附带可点击的原文出处。',
+            '不用来回复制粘贴。在段落旁提问，或对全书提问。点回答中的引用即可回到原文。',
           steps: [
             {
               id: 'ai-inline',
@@ -388,13 +387,8 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
               image: s('ai-sidebar.webp'),
               imageAlt: '全书 AI 侧边栏，支持斜杠技能与原文溯源角标',
               calloutBadge: '全书侧栏',
-              calloutText: '右下角浮卡展示 / 技能菜单与可点击跳回原文的绿色引用角标。',
+              calloutText: '点击回答中的引用编号，回到书中对应的段落。',
               insets: [
-                {
-                  image: s('ai-skills.webp'),
-                  alt: '/summary、/search、/rewrite、/extract 阅读技能菜单',
-                  label: '/ 技能菜单',
-                },
                 {
                   image: s('ai-citations.webp'),
                   alt: '带绿色原文跳转角标的 /summary 总结回答',
@@ -410,17 +404,16 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         kicker: 'CROSS-PLATFORM',
         title: '电脑精读，手机续读',
         subtitle:
-          '支持 Windows、macOS 与 Android，阅读进度、高亮批注、PDF 重排与阅读统计可在多设备间无缝同步。',
+          '支持 Windows、macOS、Linux、Android 和 iOS，可通过 WebDAV 同步书籍、进度、高亮批注、PDF 重排结果和阅读统计。',
         cards: [
           {
             badge: '桌面端',
-            title: 'Windows & macOS',
-            subtitle:
-              '提供安装包与免安装便携版，支持专注模式、经典单双栏视图与全键盘自定义快捷键。',
+            title: 'Windows · macOS · Linux',
+            subtitle: '边读边查资料时，可在新窗口打开另一本书。切换到分栏、分页或滑动时，仍能继续阅读。',
             highlights: [
-              'Windows 10 / 11（64 位安装版与免安装便携版）',
-              'macOS 15+（Apple M 系列与 Intel 芯片）',
-              '支持应用内一键检查更新',
+              'Windows 10 / 11，64 位安装版与便携版',
+              'macOS 15+，Apple 芯片与 Intel',
+              'Linux 预览版，x86_64 与 ARM64',
             ],
             primaryLabel: '下载桌面版',
             primaryHref: downloadHref,
@@ -429,15 +422,14 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           },
           {
             badge: '移动端',
-            title: 'Android 手机与平板',
-            subtitle:
-              '与桌面端同步发版，完整支持专注模式、按句分段、双语翻译、AI 伴读与 WebDAV 云同步（iOS 版开发中）。',
+            title: 'Android · iPhone · iPad',
+            subtitle: '从手机或平板导入文件夹，在专注、左右滑动和上下滚动之间切换。',
             highlights: [
-              '支持 Android 8.0 及以上设备',
-              '上下滑动逐段推进，点按快速聚焦段落',
-              '桌面端处理好的 PDF 重排与批注在手机上直接续读',
+              'Android 8.0+，提供 ARM64 与 x86_64 安装包',
+              'iOS / iPadOS 18+，通过 App Store 安装',
+              '可通过 TestFlight 加入公开测试',
             ],
-            primaryLabel: '下载 Android 版',
+            primaryLabel: '下载移动版',
             primaryHref: downloadHref,
             secondaryLabel: '查看使用文档',
             secondaryHref: docsHref,
@@ -451,8 +443,8 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         items: [
           {
             icon: '📚',
-            title: '主流格式全兼容',
-            text: '直接打开 EPUB、MOBI、AZW / AZW3、FB2、CBZ 漫画、CHM 与 PDF。',
+            title: '流式与固定版式',
+            text: '流式 EPUB 可调字号。固定版式 EPUB 保留图文位置，桌面端支持缩放、选字与翻译。',
           },
           {
             icon: '📄',
@@ -467,7 +459,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           {
             icon: '☁️',
             title: '私有网盘直连同步',
-            text: '内置中国科技云（20GB 免费高速）、坚果云、InfiniCLOUD 等预设，也支持自建 NAS WebDAV。',
+            text: '内置中国科技云、坚果云、InfiniCLOUD 等预设，也支持自建 NAS WebDAV。',
           },
           {
             icon: '🤖',
@@ -476,14 +468,14 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           },
           {
             icon: '🔒',
-            title: '纯本地隐私安全',
-            text: '所有电子书、笔记与接口密钥仅保存在你的设备本地，绝不上传第三方中转。',
+            title: '按需连接服务',
+            text: '本地阅读无需账号。使用 AI、翻译或云端 OCR 时，相关内容会发送给你配置的服务商。',
           },
         ],
       },
       banner: {
         title: '打开一本书，把注意力还给文字本身',
-        subtitle: '免费下载 Torto 小龟阅读，支持 Windows、macOS 与 Android。',
+        subtitle: '免费下载 Torto 小龟阅读，支持 Windows、macOS、Linux、Android 和 iOS。',
         ctaPrimary: '前往下载',
         ctaGitee: 'Gitee 国内镜像',
       },
@@ -501,7 +493,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
     meta: {
       title: 'Torto Reader — A Native Ebook Reader for ADHD & STEM Literature',
       description:
-        'Torto is a fast, native ebook reader for Windows, macOS, and Android—built for ADHD focus and STEM literature with paragraph focus, sentence splitting, Typst typography, LaTeX formula notes, table charts, and grounded AI chat.',
+        'Torto is a fast, native ebook reader for Windows, macOS, Linux, Android, and iOS—built for ADHD focus and STEM literature with paragraph focus, sentence splitting, multilingual typography, LaTeX formula notes, table charts, and grounded AI chat.',
     },
     nav: {
       showcase: 'Features',
@@ -511,11 +503,11 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       langSwitch: '简体中文',
     },
     hero: {
-      badge: 'Free & Open Source · Windows · macOS · Android',
+      badge: 'Free & Open Source · Windows · macOS · Linux · Android · iOS',
       titlePrefix: 'A Native Ebook Reader Built for ',
       titleHighlight: 'ADHD & STEM Reading',
       lead:
-        'No browser bloat, no jumping eye lines. Anchor your attention one paragraph at a time with Typst-grade typography, inline formula symbol notes, instant table charts, and source-cited AI chat.',
+        'Keep one passage in focus. Open a footnote beside the text, inspect a figure, or ask a question and follow the answer back to the book.',
       ctaPrimary: 'Download Free',
       ctaSecondary: 'See How It Works',
       ctaDocs: 'Documentation',
@@ -539,30 +531,30 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         id: 'showcase',
         num: '01',
         kicker: 'SPEED & TYPOGRAPHY',
-        title: 'Instant & Composed: Native Speed Meets Typst Typography',
+        title: 'From your bookshelf to the page',
         subtitle:
-          'Opens large technical libraries instantly with minimal memory, pairing English and CJK books with print-quality linebreaking.',
+          'Import a folder and open a book. Keep the publisher’s design or choose your own fonts, text size and reading theme.',
         steps: [
           {
             id: 'native-shelf',
-            title: 'Clean Local Bookshelf that Opens Instantly',
+            title: 'Import a whole folder',
             summary:
-              'Browse covers with reading progress, completion badges, and instant search—navigable entirely with arrow keys.',
+              'Click + on the bookshelf and choose Import from folder. Select the formats to include. Torto also searches every subfolder.',
             keyHints: ['↑ ↓', 'Enter', 'Ctrl + O'],
-            image: s('shelf-library.webp'),
-            imageAlt: 'Torto local cover bookshelf with 105 books',
+            image: s('shelf-library-en.webp'),
+            imageAlt: 'Torto bookshelf with cover thumbnails and search',
             calloutBadge: 'UI Note (Shelf)',
             calloutText:
-              'Top bar: Search ("Search across 105 books") on the left; Import (+), Stats, Cloud Sync, Feedback, and Settings on the right.',
+              'Click to read in place. Shift-click or middle-click to open a separate window and compare two books.',
           },
           {
             id: 'typst-en',
-            title: 'Typst Linebreaking & Balanced Hyphenation',
+            title: 'Line breaks and hyphenation',
             summary:
               'Uses paragraph-wide line optimization and automatic hyphenation so academic prose stays evenly spaced.',
-            keyHints: ['Ctrl + ,'],
+            keyHints: ['Reading settings → Layout'],
             image: s('typst-en.webp'),
-            imageAlt: 'English technical book rendered with Typst justification and hyphenation',
+            imageAlt: 'English technical book rendered with justification and hyphenation',
             calloutBadge: 'English Typography',
             calloutText:
               'Inline mentions like Fig. 4.13b and [1][2] automatically become clickable previews.',
@@ -572,24 +564,22 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
             title: 'Refined CJK & Mixed-Script Rhythm',
             summary:
               'Handles CJK punctuation compression and Latin spacing cleanly, with one-click unified spacing across books.',
-            keyHints: ['Ctrl + ,'],
+            keyHints: ['Reading settings → Layout'],
             image: s('typst-zh.webp'),
             imageAlt: 'Mixed Chinese and English text in Unified Layout',
             calloutBadge: 'Unified Layout',
             calloutText:
-              'Standardizes font size and line spacing in one click, or switches back to classic 1/2-column views anytime.',
+              'Switch between one column, two columns and continuous scrolling in the Layout tab.',
           },
           {
             id: 'font-by-lang',
-            title: 'Separate Fonts for CJK, Latin & Code',
-            summary:
-              'Assign distinct fonts for CJK books, English/other books, and code blocks without switching manually.',
-            keyHints: ['Settings → Typography'],
-            image: s('font-settings.webp'),
-            imageAlt: 'Typography settings configuring CJK, Latin, and code fonts',
-            calloutBadge: 'UI Note (Typography)',
-            calloutText:
-              'Dialog shows separate font pickers for CJK Books (LXGW WenKai + Literata), Other Languages (Literata), and Code (Fira Code).',
+            title: 'Save your reading theme',
+            summary: 'Open the Fonts tab to change text size and typeface. Save your settings as a theme to use in other books.',
+            keyHints: ['Fonts', 'Themes'],
+            image: s('font-settings-en.webp'),
+            imageAlt: 'The font panel and text size slider in the reader',
+            calloutBadge: 'Reading themes',
+            calloutText: 'The panel remembers your last tab. The dot on the slider marks the default text size.',
           },
         ],
       },
@@ -607,7 +597,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
             summary:
               'Step through paragraphs with Up/Down arrows without hunting for the next line. Switch between Dim Surroundings and Background Highlight.',
             keyHints: ['↑ / ↓', 'Wheel'],
-            image: s('focus-dim.webp'),
+            image: s('focus-dim-en.webp'),
             imageAlt: 'Focus Mode using Dim Surroundings style',
             calloutBadge: 'Focus Styles',
             calloutText:
@@ -616,16 +606,16 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
               {
                 id: 'dim',
                 label: 'Dim Surroundings',
-                image: s('focus-dim.webp'),
+                image: s('focus-dim-en.webp'),
                 imageAlt: 'Focus Mode dimming surrounding inactive paragraphs',
                 calloutBadge: 'Dim Surroundings',
                 calloutText:
-                  'Active paragraph and section heading stay sharp while surrounding text fades softly.',
+                  'The active passage stays sharp while surrounding text and headings fade.',
               },
               {
                 id: 'highlight',
                 label: 'Background Highlight',
-                image: s('focus-highlight.webp'),
+                image: s('focus-highlight-en.webp'),
                 imageAlt: 'Focus Mode highlighting the active paragraph in soft green',
                 calloutBadge: 'Background Highlight',
                 calloutText:
@@ -777,19 +767,14 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
             id: 'ai-sidebar',
             title: 'Book Sidebar: / Skills & Clickable Source Jumps',
             summary:
-              'Use the sidebar for full-book Q&A, clipboard image questions, and / commands (/summary, /search, /rewrite, /extract). Click any green badge to jump to that passage.',
+              'Use the sidebar for full-book Q&A, clipboard image questions, and / commands (/summary, /search, /extract). Click any green badge to jump to that passage.',
             keyHints: ['/', '@', 'Ctrl + V'],
             image: s('ai-sidebar.webp'),
             imageAlt: 'Full-book AI chat sidebar with slash skills and citation badges',
             calloutBadge: 'UI Note (Sidebar)',
             calloutText:
-              'Insets show the / command menu and clickable green source-jump badges inside a /summary answer.',
+              'Select a citation to return to the passage it refers to.',
             insets: [
-              {
-                image: s('ai-skills.webp'),
-                alt: 'Slash skill menu: /summary, /search, /rewrite, /extract',
-                label: '/ Skills Menu',
-              },
               {
                 image: s('ai-citations.webp'),
                 alt: '/summary response with clickable green source citation badges',
@@ -805,17 +790,16 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       kicker: 'CROSS-PLATFORM',
       title: 'Read Deeply on Desktop, Continue on Mobile',
       subtitle:
-        'Available for Windows, macOS, and Android—keep your books, progress, highlights, PDF reflows, and reading stats in sync via WebDAV.',
+        'Available for Windows, macOS, Linux, Android, and iOS—keep your books, progress, highlights, PDF reflows, and reading stats in sync via WebDAV.',
       cards: [
         {
           badge: 'Desktop',
-          title: 'Windows & macOS',
-          subtitle:
-            'Available as standard installers or portable builds, with Focus Mode, classic 1/2-column layouts, and customizable shortcuts.',
+          title: 'Windows · macOS · Linux',
+          subtitle: 'Read in the current window or open a second book alongside it. Choose columns, pages or scrolling to suit the book.',
           highlights: [
-            'Windows 10 / 11 (64-bit MSI installer & Portable ZIP)',
-            'macOS 15+ (Apple Silicon & Intel DMGs)',
-            'One-click in-app update checks',
+            'Windows 10 / 11, 64-bit MSI and portable ZIP',
+            'macOS 15+ for Apple silicon and Intel',
+            'Linux preview for x86_64 and ARM64',
           ],
           primaryLabel: 'Download Desktop',
           primaryHref: downloadHref,
@@ -824,15 +808,14 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         },
         {
           badge: 'Mobile',
-          title: 'Android Phones & Tablets',
-          subtitle:
-            'Supports Focus Mode, sentence splitting, bilingual translation, AI companion, and WebDAV cloud sync (iOS in development).',
+          title: 'Android · iPhone · iPad',
+          subtitle: 'Import a folder, then choose Focus, horizontal swipes or vertical scrolling.',
           highlights: [
-            'Requires Android 8.0 or later',
-            'Swipe vertically by paragraph or tap any passage to focus',
-            'Seamlessly continues PDF reflows and notes from desktop',
+            'Android 8+ for ARM64 and x86_64',
+            'iOS and iPadOS 18+ on the App Store',
+            'Public beta available through TestFlight',
           ],
-          primaryLabel: 'Download Android APK',
+          primaryLabel: 'Get the mobile app',
           primaryHref: downloadHref,
           secondaryLabel: 'Read Documentation',
           secondaryHref: docsHref,
@@ -846,8 +829,8 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       items: [
         {
           icon: '📚',
-          title: 'All Major Formats',
-          text: 'Open DRM-free EPUB, MOBI, AZW / AZW3, FB2, CBZ comics, CHM, and PDF files.',
+          title: 'Reflowable and fixed layouts',
+          text: 'Resize reflowable text or keep a fixed-layout EPUB intact. On desktop you can zoom, select text and translate it.',
         },
         {
           icon: '📄',
@@ -862,7 +845,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         {
           icon: '☁️',
           title: 'Private WebDAV Sync',
-          text: 'Built-in presets for cstcloud (20GB free), Nutstore, InfiniCLOUD, Koofr, Yandex, HiDrive, or custom NAS.',
+          text: 'Built-in presets for cstcloud, Nutstore, InfiniCLOUD, Koofr, Yandex, HiDrive, or custom NAS.',
         },
         {
           icon: '🤖',
@@ -871,14 +854,14 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         },
         {
           icon: '🔒',
-          title: '100% Local-First',
-          text: 'Your books, notes, and API keys stay on your own devices—never uploaded to any Torto server.',
+          title: 'Optional online services',
+          text: 'Read locally without an account. AI, translation and cloud OCR send relevant content to the provider you configure.',
         },
       ],
     },
     banner: {
       title: 'Open a Book and Reclaim Your Attention',
-      subtitle: 'Download Torto Reader free for Windows, macOS, and Android.',
+      subtitle: 'Download Torto Reader free for Windows, macOS, Linux, Android, and iOS.',
       ctaPrimary: 'Download Now',
       ctaGitee: 'Gitee Mirror',
     },

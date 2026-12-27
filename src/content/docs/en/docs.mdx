@@ -1,41 +1,34 @@
 ---
-title: Documentation & Guides
-description: Official Torto documentation — Focus Mode close reading, Typst-inspired typography, AI-assisted layout and formula recognition, reading statistics, PDF OCR, and private cloud sync.
+title: Get started with Torto
+description: Import books, choose a reading layout, and continue reading on desktop, tablet or phone.
 ---
 
-Welcome to **Torto Reader** — a local-first, native cross-platform ebook reader built around Focus Mode for Windows, macOS, and Android.
+[Download Torto](../download/) and start reading locally without an account. Choose Windows, macOS or the Linux preview on desktop. On mobile, use Android 8+, iOS 18+ or iPadOS 18+.
 
-Torto is dedicated to **reimagining the PC reading experience**: focusing on one meaningful reading unit at a time, Typst-inspired publication typography, keyboard-first navigation, and zero distractions. Desktop and Android share the same format-agnostic reading model and sync directly through your private cloud.
+## Import your first book
 
----
+1. On the bookshelf, click **+** on desktop or tap **Import** on mobile.
+2. Choose **Import from files** to pick individual books. For an existing collection, choose **Import from folder**.
+3. Select a folder and choose which formats to include. Torto also searches its subfolders. For example, select only EPUB to skip the PDFs in a mixed collection.
+4. Select a cover to start reading. You can search by title or author.
 
-## Core Capabilities
+![Desktop bookshelf with covers, search and import controls](/images/showcase/shelf-library-en.webp)
 
-- **Focus Mode (built for ADHD & close reading)**: read one paragraph at a time with a steady baseline anchor (switchable between **Dim Surroundings** and **Background Highlight**); highlights, notes, footnotes, and AI chat follow the active paragraph.
-- **Native speed & Typst typography**: built natively in Rust without a bundled browser, pairing fast startup and low memory usage with Typst-grade linebreaking and per-language font settings.
-- **STEM reading toolkit (optional)**: converts formula images into crisp LaTeX with **formula symbol definitions** (Left `Alt`), previews referenced figures and tables in place (`0`), and flips data tables into **visual charts** (`4`).
-- **Grounded AI companion (optional)**: ask quick questions beside a paragraph (`Tab`) or in the full-book sidebar, with clipboard image paste, optional web search, `/` skills, and clickable green badges that jump back to the source passage.
-- **Reading statistics**: automatically logs reading time (pausing after 5 minutes of inactivity), finished book logs, and cumulative milestones with WebDAV sync.
-- **Formats & PDF reflow**: supports EPUB, MOBI, AZW/AZW3, FB2/FBZ, CBZ, CHM, and PDF; text PDFs reflow locally with automatic header/footer removal, and scanned PDFs reflow via OCR.
+Torto reads DRM-free EPUB, MOBI, AZW, AZW3, FB2, FBZ, CBZ, CHM, TXT, LIT and PDF files. If a book is missing, check the selected formats and your bookshelf filters. Torto skips duplicate files.
 
----
+## Compare two books on desktop
 
-## Configuration & Guides
+Click a cover to read in the current window. To open a reference book alongside it, Shift-click, middle-click or right-click and choose **Open in new window**. Selecting a book that is already open brings its window forward.
 
-- [Focus Mode Guide](../guides/focus-mode/): paragraph navigation, focus styles, sentence splitting (`3`), table chart toggle (`4`), media preview (`0`), and footnotes & formula symbol notes (Left `Alt`).
-- [OCR Providers Guide](../guides/ocr-providers/): enable OCR reflow for scanned PDFs with PaddleOCR or MinerU.
-- [Cloud Storage Providers Guide](../guides/cloud-storage/): sync books, progress, highlights, notes, PDF reflows, and reading stats via private WebDAV (with built-in presets for cstcloud, InfiniCLOUD, Nutstore, and more).
+- To make separate windows the default, enable **Settings → System → Open books in a new window**.
+- Change the mouse bindings under **Settings → Shortcuts → System → Open book in new window**.
+- To delete a highlight or note, hover over its card in the left sidebar and click the button in the top right, or right-click the card. Review the quoted text and any note before confirming.
 
----
+## Where to go next
 
-## Download Installers
+- [Page turning, layout and themes](../guides/reading-layout/) covers columns, pages, scrolling, publisher styles and AI layout.
+- [Focus Mode](../guides/focus-mode/) explains paragraph navigation, sentence splitting and footnotes.
+- [PDF reflow and OCR](../guides/ocr-providers/) helps you choose between local reflow and cloud recognition.
+- [WebDAV sync](../guides/cloud-storage/) lets you continue on a second device.
 
-Visit the [Download Page](../../download/) to get the latest Windows installer or portable ZIP, macOS (Apple Silicon / Intel) DMG, and Android APK.
-
-Source code and releases are hosted on [Torto GitHub](https://github.com/TortoTech/torto), with a [Gitee mirror](https://gitee.com/TortoTech/torto/releases) available as well.
-
----
-
-## Community & Feedback
-
-If you encounter issues or have suggestions, please open an issue on [GitHub Issues](https://github.com/TortoTech/torto/issues).
+Report problems in the app or on [GitHub Issues](https://github.com/TortoTech/torto/issues). Reports are public. Check the description, screenshots and optional attachments for personal information before submitting.

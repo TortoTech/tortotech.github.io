@@ -1,5 +1,12 @@
 import type { Lang } from './landing';
 
+export const appleLinks = {
+  store: 'https://apps.apple.com/app/id6840539891',
+  beta: 'https://testflight.apple.com/join/XTuNEY4Y',
+};
+
+export const linuxFormats = ['deb', 'rpm', 'AppImage', 'flatpak', 'tar.gz'] as const;
+
 export interface DownloadPackage {
   id: string;
   group: 'desktop' | 'mobile';
@@ -54,13 +61,13 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
   if (zh) {
     return {
       meta: {
-        title: '下载 Torto 小龟阅读 — Windows / macOS / Android',
+        title: '下载 Torto 小龟阅读 — Windows / macOS / Linux / Android / iOS',
         description:
-          '下载 Torto（小龟阅读）最新版本：支持 Windows 安装版与便携版、macOS（Apple Silicon / Intel）以及 Android 手机与平板。',
+          '下载 Windows、macOS、Linux 和 Android 安装包，或通过 App Store 和 TestFlight 在 iPhone 与 iPad 上安装 Torto。',
       },
       kicker: 'DOWNLOAD TORTO',
       h1: '下载 Torto 小龟阅读',
-      sub: '免费开源，支持 Windows、macOS 与 Android。若 GitHub 下载较慢，可使用 Gitee 国内镜像。',
+      sub: '选择设备对应的安装包。Gitee 镜像提供 Windows、macOS 和 Android 正式版。',
       mirrorLabel: 'Gitee 国内镜像下载',
       mirrorUrl,
       releasesUrl,
@@ -71,8 +78,8 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
       dlBtn: '立即下载',
       shaLabel: 'SHA-256',
       desktopHeading: '桌面端（Windows & macOS）',
-      mobileHeading: '移动端（Android）',
-      mobileSub: '支持 Android 8.0 及以上系统，绝大多数手机请选择 ARM64 版本。',
+      mobileHeading: '手机与平板',
+      mobileSub: 'iPhone 和 iPad 请使用 App Store 或 TestFlight。大多数 Android 设备请选择 ARM64。',
       packages: [
         {
           id: 'win-msi',
@@ -124,6 +131,7 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
       ],
       shortcutsTitle: '桌面端常用快捷键（可在 设置 → 快捷键 中修改）',
       shortcuts: [
+        { key: 'Shift + 单击 / 鼠标中键', desc: '在新窗口打开书籍' },
         { key: '↑ / ↓', desc: '专注模式上一段 / 下一段' },
         { key: '← / →', desc: '上一小节 / 下一小节' },
         { key: 'Space', desc: '唤起段落操作栏' },
@@ -143,12 +151,13 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
       ],
       notesTitle: '安装常见问题',
       notes: [
-        'Windows：首次安装若出现系统拦截提示，点击「更多信息」→「仍要运行」即可。',
-        'macOS（需 15.0+）：首次打开若提示无法验证开发者，请在访达中右键点击 Torto 选择「打开」，或在「系统设置 → 隐私与安全性」中点击「仍要打开」。',
+        'Linux 首批 0.12.0 及更早的版本需要手动覆盖安装一次，之后可在设置中检查更新。',
+        '安装包附有 SHA-256 链接时，可在安装前核对文件。Linux 每个架构共用一份校验文件。',
         '便携模式：Windows 版可直接下载便携 ZIP；macOS 版在 Torto.app 同级目录新建名为 torto-portable-data 的文件夹，即可将书库与设置全部保存在该目录中。',
       ],
       guideTip: '安装完成后，可查看以下配置指南：',
       guideLinks: [
+        { label: '翻页、排版和主题', href: `${base}guides/reading-layout/` },
         { label: '专注模式指南', href: `${base}guides/focus-mode/` },
         { label: '扫描版 PDF OCR 配置', href: `${base}guides/ocr-providers/` },
         { label: 'WebDAV 云同步配置', href: `${base}guides/cloud-storage/` },
@@ -160,13 +169,13 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
 
   return {
     meta: {
-      title: 'Download Torto Reader — Windows, macOS & Android',
+      title: 'Download Torto Reader — Windows, macOS, Linux, Android & iOS',
       description:
-        'Download the latest Torto Reader release: Windows 64-bit MSI installer & Portable ZIP, macOS Apple Silicon / Intel DMG, and Android APK.',
+        'Install Torto on Windows, macOS, Linux or Android, or get the iPhone and iPad app through the App Store or TestFlight.',
     },
     kicker: 'DOWNLOAD TORTO',
     h1: 'Download Torto Reader',
-    sub: 'Free and open source for Windows, macOS, and Android.',
+    sub: 'Choose your device below. Gitee mirrors stable builds for Windows, macOS and Android.',
     mirrorLabel: 'Gitee Mirror',
     mirrorUrl,
     releasesUrl,
@@ -177,8 +186,8 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
     dlBtn: 'Download',
     shaLabel: 'SHA-256',
     desktopHeading: 'Desktop (Windows & macOS)',
-    mobileHeading: 'Mobile (Android)',
-    mobileSub: 'Requires Android 8.0 or later. Choose ARM64 for most phones and tablets.',
+    mobileHeading: 'Phones and tablets',
+    mobileSub: 'Use the App Store or TestFlight on iPhone and iPad. Choose ARM64 for most Android devices.',
     packages: [
       {
         id: 'win-msi',
@@ -230,6 +239,7 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
     ],
     shortcutsTitle: 'Desktop Keyboard Shortcuts (Customizable in Settings → Shortcuts)',
     shortcuts: [
+      { key: 'Shift + click / Middle click', desc: 'Open in a new window' },
       { key: '↑ / ↓', desc: 'Previous / next paragraph' },
       { key: '← / →', desc: 'Previous / next section' },
       { key: 'Space', desc: 'Open paragraph action bar' },
@@ -249,12 +259,13 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
     ],
     notesTitle: 'Installation FAQ',
     notes: [
-      'Windows: If SmartScreen appears on first launch, click "More info" → "Run anyway".',
-      'macOS (15+ required): If macOS blocks first launch, right-click Torto.app in Finder and choose "Open", or allow it in System Settings → Privacy & Security.',
+      'If you installed the first Linux build of 0.12.0 or an older version, install the new package manually once to enable update checks.',
+      'Use the SHA-256 link where available to check your download. On Linux, one file covers all formats for each architecture.',
       'Portable Mode: On Windows, use the Portable ZIP; on macOS, create a folder named torto-portable-data next to Torto.app to store all books and settings locally.',
     ],
     guideTip: 'After installing, check out these guides:',
     guideLinks: [
+      { label: 'Page turning, layout and themes', href: `${base}en/guides/reading-layout/` },
       { label: 'Focus Mode Guide', href: `${base}en/guides/focus-mode/` },
       { label: 'OCR Setup for Scanned PDFs', href: `${base}en/guides/ocr-providers/` },
       { label: 'WebDAV Cloud Sync Setup', href: `${base}en/guides/cloud-storage/` },

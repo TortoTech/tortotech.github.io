@@ -298,7 +298,7 @@ const footerCopy = t.footer.copy.replace('{year}', year);
           </svg>
         </button>
         <div class="lightbox-media">
-          <img id="lightbox-img" src="" alt="" />
+          <img id="lightbox-img" alt="" />
         </div>
         <p class="lightbox-caption" id="lightbox-caption"></p>
       </div>
@@ -354,7 +354,7 @@ const footerCopy = t.footer.copy.replace('{year}', year);
           if (!lightbox || lightbox.hasAttribute('hidden')) return;
           lightbox.setAttribute('hidden', '');
           document.body.classList.remove('lightbox-open');
-          if (lightboxImg) lightboxImg.src = '';
+          if (lightboxImg) lightboxImg.removeAttribute('src');
           if (lastFocused && typeof lastFocused.focus === 'function') {
             lastFocused.focus();
           }

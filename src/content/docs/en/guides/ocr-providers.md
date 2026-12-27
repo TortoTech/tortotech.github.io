@@ -1,54 +1,29 @@
 ---
-title: OCR Providers Setup Guide
-description: Configure PaddleOCR or MinerU for Torto's scanned PDF OCR and reflow, with complete steps to obtain API tokens.
+title: PDF reflow and OCR
+description: Choose local reflow or cloud OCR, set up PaddleOCR or MinerU on desktop and continue reading on mobile.
 ---
 
-Torto's "PDF OCR & Reflow" feature converts scanned PDF books into reflowable, searchable text. This feature connects to cloud OCR providers, currently supporting two services:
+## Decide whether you need OCR
 
-| Provider | Highlights | Free Quota |
-| :--- | :--- | :--- |
-| **PaddleOCR** (Default) | Official Baidu PaddlePaddle service for scanned books | 20,000 pages / day free quota |
-| **MinerU** | OpenDataLab service specializing in formulas & complex layouts | 2,000 pages / day free quota (up to 600 pages / file) |
+Open a PDF on desktop and try selecting and copying a paragraph. If the text is complete and in the right order, start with **local reflow**. Switch back to the original pages to check figures, printed page numbers or the original layout.
 
-In Torto, open **Settings → OCR** to switch providers and enter your credentials. Tokens are stored locally on your device and never uploaded to any third-party server.
+For image-only scans or missing and scrambled text, try cloud OCR. This sends document content to the selected provider. Check that you can share the file and review the provider’s current limits, quotas and fees.
 
-Once completed, OCR reflow layouts sync to your Android device over WebDAV so you can keep reading without re-running OCR. Text-based PDFs also support instant local reflow without an OCR provider.
+## Set up a provider
 
-Once recognized, the OCR reflow layout is shared to your Android devices through cloud sync (WebDAV), so your phone can read the reflowed version without re-running recognition.
+Open **Settings → PDF OCR** on desktop and enable **Document recognition**. Choose a provider and a recognition model.
 
----
+| Provider | Where to get credentials | Field in Torto |
+| --- | --- | --- |
+| PaddleOCR | Sign in to [Baidu AI Studio](https://aistudio.baidu.com/paddleocr/task) and find the access token in the API instructions. | Access Token |
+| MinerU | Sign in to [MinerU API management](https://mineru.net/apiManage/docs) and create or copy a token. | API Token |
 
-## PaddleOCR
+Torto includes the service addresses. Your token is stored locally and used to authenticate requests to the provider. Keep it out of feedback and screenshots.
 
-PaddleOCR cloud service is hosted on [Baidu AI Studio](https://aistudio.baidu.com/paddleocr/task). Every user receives API tokens with a generous free quota of 20,000 pages per day.
+## Read the reflowed book
 
-### Registration & Token
+1. Open the PDF and start OCR in the reader. Large files can take time.
+2. Select the reflowed version to adjust text size or enable [Focus Mode](../focus-mode/).
+3. To continue on another device, complete [WebDAV sync](../cloud-storage/) on desktop first. Then sync the same book and the reflowed content on your phone or tablet.
 
-1. Visit [PaddleOCR AI Studio](https://aistudio.baidu.com/paddleocr/task) and log in with your Baidu account.
-2. Click the **"API"** button at the top left.
-3. Under **PaddleOCR-VL**, copy your 40-character hexadecimal access **TOKEN**.
-
-### Configuration in Torto
-
-1. Open **Settings → OCR**, select **PaddleOCR**.
-2. Paste your token into "Access Token".
-3. Select a model (default: `PaddleOCR-VL-1.6`).
-4. Open any scanned PDF and trigger the "OCR" tool.
-
----
-
-## MinerU
-
-[MinerU](https://mineru.net) by OpenDataLab provides specialized parsing for multi-column layouts, tables, and mathematical formulas.
-
-### Registration & Token
-
-1. Sign up and log in to [mineru.net](https://mineru.net).
-2. Go to **User Center → API Management**, apply for and create an **API Token**.
-3. Copy and save your token.
-
-### Configuration in Torto
-
-1. Open **Settings → OCR**, select **MinerU**.
-2. Paste the token into "API Token".
-3. Select a model: `vlm` (higher quality) or `pipeline` (faster).
+If recognition fails, check that the token belongs to the chosen provider, has not expired and that the file size and page count fit the provider’s limits. When switching providers, change the token too.

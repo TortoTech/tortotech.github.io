@@ -1,85 +1,34 @@
 ---
-title: 私有云同步配置指南
-description: 为 Torto 配置 cstcloud（中国科技云·首选推荐）、坚果云、InfiniCLOUD、Koofr、STRATO HiDrive、Yandex Disk 或自定义 WebDAV 云同步。
+title: 用 WebDAV 同步书库
+description: 连接网盘或自建 WebDAV，在另一台设备上继续阅读，并排查登录失败和进度未更新的问题。
 ---
 
-Torto 通过标准的 **WebDAV** 协议在电脑与手机等多设备间无缝同步书库、阅读进度、划线高亮、随段笔记与阅读统计；桌面端生成的 PDF 重排结果也会一并同步，手机上可直接继续阅读。所有数据直接在你的设备与个人网盘之间加密传输，不经过任何第三方中转服务器。
+Torto 直接连接你选择的 WebDAV 服务。可以同步书籍、阅读进度、高亮、想法、阅读统计，以及电脑上生成的 PDF 重排结果。只在本机阅读时无需配置。
 
-应用内置了 **6 个常用云盘预设**，同时也支持任意标准的自定义 WebDAV 服务。
+## 第一次连接
 
----
+1. 在已有书籍的电脑上打开 **设置 → 云同步**，开启 **WebDAV 同步**。手机和平板从 **我 → 云同步** 进入，打开 **启用云同步**。
+2. 选择云盘提供商。预设会填入服务器地址。使用个人服务器或专属节点时，选择 **自定义**，填写服务商给出的 WebDAV 地址，建议使用 HTTPS。
+3. 填入 WebDAV 用户名和密码。如果网盘要求应用密码，请为 Torto 单独生成一个。保存设置并发起同步。
+4. 首次上传可能需要较长时间。等第一台设备同步完成，在第二台设备上配置同一服务、地址和账号，再执行同步。各台设备都需要单独填写凭据。
 
-## 常用服务商预设一览
+电脑同步时可以继续导入书籍。刚导入的书或新批注未出现在另一台设备时，先在来源设备上完成一次同步，再在目标设备上同步。
 
-| 服务商 | 免费额度 | WebDAV 预设地址 |
-| :--- | :--- | :--- |
-| **cstcloud（推荐）** | **20GB**（国内极速·无流量限制） | `https://data.cstcloud.cn/dav` |
-| **坚果云** | 每月上传 1GB / 下载 3GB 流量 | `https://dav.jianguoyun.com/dav` |
-| **InfiniCLOUD** | 20GB ~ 25GB | `https://higa.teracloud.jp/dav` |
-| **Koofr** | 10GB | `https://app.koofr.net/dav/Koofr` |
-| **Yandex Disk** | 10GB | `https://webdav.yandex.com` |
-| **STRATO HiDrive** | 付费订阅 | `https://webdav.hidrive.strato.com` |
-| **自定义 WebDAV** | 视私有 NAS 或自建服务而定 | 任意 HTTPS 地址 |
+## 找到正确的账号和地址
 
----
+| 服务 | 应用内预设地址 | 登录提示 |
+| --- | --- | --- |
+| [中国科技云盘](https://data.cstcloud.cn/) | `https://data.cstcloud.cn/dav` | 使用云盘账号 |
+| [坚果云](https://www.jianguoyun.com/) | `https://dav.jianguoyun.com/dav` | 在第三方应用管理中添加应用密码，用户名填注册邮箱 |
+| [InfiniCLOUD](https://infini-cloud.net/en/) | `https://higa.teracloud.jp/dav` | 在 My Page 的 Apps Connection 查看 Connection ID、Apps Password 和实际节点 |
+| [Koofr](https://app.koofr.net/) | `https://app.koofr.net/dav/Koofr` | 在账号设置中创建应用密码 |
+| Yandex Disk | `https://webdav.yandex.com` | 检查账号是否允许 WebDAV 访问 |
+| STRATO HiDrive | `https://webdav.hidrive.strato.com` | 检查套餐是否包含 WebDAV |
 
-## 快速配置步骤
+自建 NAS 或 Nextcloud 请复制文件设置中的 WebDAV 地址，包含端口和完整路径。浏览器中的网盘首页或文件分享链接通常不能用于同步。
 
-在 Torto 中打开 **设置 → 云同步**（快捷键 `Ctrl + ,`）：
-1. 勾选 **「启用云同步」**。
-2. 在服务商下拉框中选择你的云盘（首选推荐 **cstcloud** 或 **坚果云**）。
-3. 填入对应的 **用户名** 与 **应用密码**。
-4. 可自定义当前「设备名称」（如 *ThinkPad* 或 *MacBook Air*），便于在多设备间区分同步日志。
-5. 点击保存后，阅读器会在打开书籍或添加笔记时自动同步状态。
+## 同步没有完成怎么办？
 
----
-
-## 各服务商详细配置指引
-
-### 1. cstcloud（中国科技云 / 科技云盘）🌟 首选推荐
-中国科学院计算机网络信息中心提供的学术科研云存储服务，国内访问速度极快，免费提供 20GB 空间，且无月度传输流量限制。
-
-**配置说明**：
-1. 访问 [中国科技云盘](https://data.cstcloud.cn/) 注册或登录（支持科技网通行证或常用邮箱注册）。
-2. 在 Torto 中服务商直接选择 **cstcloud**，地址已自动填好为 `https://data.cstcloud.cn/dav`。
-3. 用户名填科技云通行证账号或注册邮箱，密码填入对应账号密码。Torto 已内置适配科技云盘所需的客户端认证标识。
-
----
-
-### 2. 坚果云
-国内老牌同步网盘，多端同步稳定。免费版每月有 1GB 上传 / 3GB 下载流量限制，适合同步纯文字书、阅读进度与高亮笔记；若存放较多高画质图文电子书建议升级付费档或改用 cstcloud。
-
-**获取应用密码**：
-1. 打开坚果云手机 App 或客户端，登录账号。
-2. 进入 **「我的」→「设置」→「第三方应用管理」**。
-3. 点击 **「添加应用密码」**，命名为 `Torto` 并生成密码。
-4. 在 Torto 中选择「坚果云」，填入注册邮箱与刚生成的应用密码。
-
----
-
-### 3. InfiniCLOUD（原 TeraCLOUD）
-日本知名云存储，注册即送约 20GB 永久免费容量，填写邀请码可扩充至 25GB，适合存放较大体积的个人书库。
-
-**获取连接信息**：
-1. 登录 [infini-cloud.net](https://infini-cloud.net/en/)，进入右上角 **「My Page」**。
-2. 找到 **「Apps Connection」** 区域，勾选开启并点击 **「Turn on」**。
-3. 记录页面生成的 **Connection ID** 与 **Apps Password**。
-4. 在 Torto 中选择 **InfiniCLOUD**，用户名填 Connection ID，密码填 Apps Password。如果使用的是特定专属接入节点，也可以选择「自定义」填入个人专属 WebDAV URL。
-
----
-
-### 4. Koofr
-欧洲云盘，免费提供 10GB 空间，支持连接其他网盘集中管理。
-
-**获取应用密码**：
-1. 登录 [app.koofr.net](https://app.koofr.net)。
-2. 点击右上角头像 → **「Preferences」** → **「Password」** → **「App passwords」**。
-3. 生成名为 `Torto` 的应用密码，复制并填入 Torto 中。
-
----
-
-### 5. 自定义 WebDAV 服务（群晖 NAS / 威联通 QNAP / Nextcloud 等）
-如果您自建了私有 NAS 或私有云存储：
-1. 服务商选择 **「自定义 (Custom)」**。
-2. 填入完整的 HTTPS WebDAV 连接地址（如 `https://nas.yourdomain.com:5006/webdav/books`）。
-3. 填入相应的用户名与密码即可。
+- **提示登录失败**。检查账号、应用密码和服务器地址。更换或撤销应用密码后，在对应设备上重新保存。
+- **书架有书，进度却没更新**。先检查两台设备的上次同步时间。手机切到后台后，系统可能暂停任务。把应用留在前台，点击 **同步** 并等到完成。
+- **大书上传失败**。检查网盘的剩余空间、流量和单文件大小限制。反馈问题时请遮住密码和私人服务器地址。
