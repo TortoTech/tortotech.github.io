@@ -119,6 +119,29 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
   const downloadHref = zh ? `${base}download/` : `${base}en/download/`;
   const s = (name: string) => `${base}images/showcase/${name}`;
 
+  const shelfViews: StoryVariant[] = [
+    {
+      id: 'grid',
+      label: zh ? '网格视图' : 'Grid view',
+      image: s(zh ? 'shelf-library.webp' : 'shelf-library-en.webp'),
+      imageAlt: zh ? '网格书架上的封面、阅读进度和左侧分组' : 'Grid of covers with reading progress and library groups',
+      calloutBadge: zh ? '按封面找书' : 'Browse covers',
+      calloutText: zh
+        ? '将鼠标移到封面上，勾选多本书，一起加入待读或移到分组。'
+        : 'Hover over a cover to reveal its checkbox. Select multiple books to group them or add them to To Read.',
+    },
+    {
+      id: 'list',
+      label: zh ? '列表视图' : 'List view',
+      image: s(zh ? 'shelf-library-list.webp' : 'shelf-library-list-en.webp'),
+      imageAlt: zh ? '列表书架中的书名、格式、作者、出版社、年份和阅读进度' : 'Book titles, formats, authors, publishers, years and progress in List view',
+      calloutBadge: zh ? '核对版本' : 'Compare editions',
+      calloutText: zh
+        ? '同名书可以对照作者、出版社和年份。右键点击书名，还能找到本地文件。'
+        : 'Check the author, publisher and year to tell editions apart. Right-click a book to locate its file.',
+    },
+  ];
+
   if (zh) {
     return {
       meta: {
@@ -138,14 +161,14 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         titlePrefix: '为 ADHD 与理工科文献而生的',
         titleHighlight: '原生电子书阅读器',
         lead:
-          '逐段阅读时，当前段落停在视线中央。遇到脚注、图表或公式，就在原文旁展开，也可以选中一段向 AI 提问。',
+          '一段正文、一组步骤、一张图和它的图注，都可以作为一块来读。长段落可以拆成一句一行，脚注和图表就在原文旁展开。',
         ctaPrimary: '免费下载',
         ctaSecondary: '浏览功能演示',
         ctaDocs: '使用文档',
         bannerAlt: 'Torto 小龟阅读器插画横幅',
         bannerCaption: '把长段拆短，把公式看清，把每一本书真正读完',
         pills: [
-          '原生极速 · 低内存',
+          'Rust 原生排版',
           '按段聚焦 · 按句拆读',
           '公式符号说明 · 表格转图表',
           '双模 AI 伴读 · 多端同步',
@@ -161,21 +184,21 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         {
           id: 'showcase',
           num: '01',
-          kicker: 'SPEED & TYPOGRAPHY',
+          kicker: 'LIBRARY & TYPOGRAPHY',
           title: '从书架到阅读页',
           subtitle:
             '导入一个文件夹，找到想读的书。保留原书设计，或用自己的字号、字体和阅读主题。',
           steps: [
             {
               id: 'native-shelf',
-              title: '一次导入整个文件夹',
-              summary:
-                '点击书架的「+」，选择「从文件夹导入」。勾选格式后，Torto 会递归导入子文件夹里匹配的书籍。',
+              title: '看封面找书，用列表核对版本',
+              summary: '点「导入」选择文件夹，勾选格式并指定分组。按书名或作者搜索，也可以在右上角切换网格和列表。',
               keyHints: ['↑ ↓', 'Enter', 'Ctrl + O'],
-              image: s('shelf-library.webp'),
-              imageAlt: 'Torto 本地封面书架界面',
-              calloutBadge: '本地书架',
-              calloutText: '单击在当前窗口阅读。按住 Shift 单击或用鼠标中键，可以同时对照两本书。',
+              image: shelfViews[0].image,
+              imageAlt: shelfViews[0].imageAlt,
+              calloutBadge: shelfViews[0].calloutBadge,
+              calloutText: shelfViews[0].calloutText,
+              variants: shelfViews,
             },
             {
               id: 'typst-en',
@@ -202,7 +225,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
             {
               id: 'font-by-lang',
               title: '调好字号，保存阅读主题',
-              summary: '在阅读页打开排版面板，切换到「字体」调整字号和字体。可将喜欢的设置保存为主题，在其他书中复用。',
+              summary: '在「字体」中调整字体和字号。保存或切换主题前，可以对照修改前后的设置，再决定保留哪些改动。',
               keyHints: ['排版 → 字体', '主题'],
               image: s('font-settings.webp'),
               imageAlt: '阅读页的字体面板与字号滑块',
@@ -443,18 +466,18 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
         items: [
           {
             icon: '📚',
-            title: '流式与固定版式',
-            text: '流式 EPUB 可调字号。固定版式 EPUB 保留图文位置，桌面端支持缩放、选字与翻译。',
+            title: '电子书与 Markdown',
+            text: '支持无 DRM 的 EPUB、MOBI、AZW、AZW3、FB2、FBZ、CBZ、TXT、CHM、LIT 和 PDF。Markdown 文档和本地配图可一起导入和同步。',
           },
           {
             icon: '📄',
             title: 'PDF 重排与扫描 OCR',
-            text: '文字版 PDF 本地直接去页眉页脚重排；扫描版 PDF 可接入 PaddleOCR 或 MinerU 转文字精读。',
+            text: '桌面端可以在本机重排文字版 PDF，也可以用 PaddleOCR 或 MinerU 识别扫描件。',
           },
           {
             icon: '🌐',
             title: '双语对照与术语表',
-            text: '支持全文与目录双语翻译，自动按书整理专有名词术语表，保证全书译名统一。',
+            text: '界面和书籍翻译支持 9 种语言。配置模型后可对照原文和译文，每本书有独立的术语表。',
           },
           {
             icon: '☁️',
@@ -507,14 +530,14 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       titlePrefix: 'A Native Ebook Reader Built for ',
       titleHighlight: 'ADHD & STEM Reading',
       lead:
-        'Keep one passage in focus. Open a footnote beside the text, inspect a figure, or ask a question and follow the answer back to the book.',
+        'Focus on one paragraph, a list of steps or a figure with its caption. Split a dense passage into individual sentences with one keystroke.',
       ctaPrimary: 'Download Free',
       ctaSecondary: 'See How It Works',
       ctaDocs: 'Documentation',
       bannerAlt: 'Torto Reader illustrated banner',
       bannerCaption: 'Split dense paragraphs, read crisp formulas, and actually finish your books',
       pills: [
-        'Native & Lightweight',
+        'Native Rust layout',
         'Focus Mode · Sentence Split',
         'Formula Notes · Table Charts',
         'Grounded AI · WebDAV Sync',
@@ -530,22 +553,21 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       {
         id: 'showcase',
         num: '01',
-        kicker: 'SPEED & TYPOGRAPHY',
+        kicker: 'LIBRARY & TYPOGRAPHY',
         title: 'From your bookshelf to the page',
         subtitle:
           'Import a folder and open a book. Keep the publisher’s design or choose your own fonts, text size and reading theme.',
         steps: [
           {
             id: 'native-shelf',
-            title: 'Import a whole folder',
-            summary:
-              'Click + on the bookshelf and choose Import from folder. Select the formats to include. Torto also searches every subfolder.',
+            title: 'Browse covers or compare editions',
+            summary: 'Choose a folder, select the formats to import and pick a group. Switch views at the top right or search by title or author.',
             keyHints: ['↑ ↓', 'Enter', 'Ctrl + O'],
-            image: s('shelf-library-en.webp'),
-            imageAlt: 'Torto bookshelf with cover thumbnails and search',
-            calloutBadge: 'UI Note (Shelf)',
-            calloutText:
-              'Click to read in place. Shift-click or middle-click to open a separate window and compare two books.',
+            image: shelfViews[0].image,
+            imageAlt: shelfViews[0].imageAlt,
+            calloutBadge: shelfViews[0].calloutBadge,
+            calloutText: shelfViews[0].calloutText,
+            variants: shelfViews,
           },
           {
             id: 'typst-en',
@@ -574,7 +596,7 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
           {
             id: 'font-by-lang',
             title: 'Save your reading theme',
-            summary: 'Open the Fonts tab to change text size and typeface. Save your settings as a theme to use in other books.',
+            summary: 'Adjust typeface and size in Fonts. Compare your changes with the original settings before saving or switching themes.',
             keyHints: ['Fonts', 'Themes'],
             image: s('font-settings-en.webp'),
             imageAlt: 'The font panel and text size slider in the reader',
@@ -829,18 +851,18 @@ export function getLandingContent(lang: Lang, base: string): LandingContent {
       items: [
         {
           icon: '📚',
-          title: 'Reflowable and fixed layouts',
-          text: 'Resize reflowable text or keep a fixed-layout EPUB intact. On desktop you can zoom, select text and translate it.',
+          title: 'Ebooks and Markdown',
+          text: 'Read DRM-free EPUB, MOBI, AZW, AZW3, FB2, FBZ, CBZ, TXT, CHM, LIT and PDF files. Import and sync Markdown notes with their local images.',
         },
         {
           icon: '📄',
           title: 'PDF Reflow & Cloud OCR',
-          text: 'Text PDFs reflow locally with header/footer removal; scanned PDFs convert via PaddleOCR or MinerU.',
+          text: 'On desktop, reflow text PDFs locally or use PaddleOCR or MinerU to recognize scanned pages.',
         },
         {
           icon: '🌐',
           title: 'Bilingual Translation & Glossary',
-          text: 'Side-by-side translation for body text and TOC with per-book terminology glossaries.',
+          text: 'Choose from nine languages for the interface and book translation. Connect a model to read both languages together and keep a glossary for each book.',
         },
         {
           icon: '☁️',

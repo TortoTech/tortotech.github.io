@@ -46,7 +46,7 @@ starlight-theme-select {
   border-collapse: collapse;
   border-spacing: 0;
   border-radius: 8px;
-  overflow: hidden;
+  overflow-x: auto;
   border: 1px solid var(--sl-color-hairline);
   font-size: 14px;
   line-height: 1.6;
@@ -69,7 +69,9 @@ starlight-theme-select {
 
 .sl-markdown-content td code {
   font-size: 12.5px;
-  word-break: break-all;
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .sl-markdown-content blockquote {

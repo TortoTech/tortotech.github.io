@@ -5,6 +5,8 @@ description: Read one passage at a time on desktop or mobile. Use shortcuts for 
 
 Focus Mode moves through paragraphs, lists, figures and tables as reading units. Each unit settles at a steady reading position. Scroll through long passages or large tables before moving on.
 
+When a passage introduces three steps, Focus on mobile tries to keep the list with its introduction. If you move through the steps individually, a shared background shows which items belong together.
+
 ## Turn on Focus
 
 - **Desktop**. Move the pointer to the top of the page and choose **A (Reading settings) → Layout → Page turning → Focus**. Under **Focus style**, select **Dim surroundings** or **Highlight**.
@@ -23,7 +25,7 @@ Dim surroundings leaves nearby text visible. To compare several paragraphs at on
 | --- | --- |
 | Previous or next passage | `↑` / `↓`, mouse wheel or click a passage |
 | Previous or next section | `←` / `→` |
-| Open passage actions | `Space` |
+| Open passage actions to preview images or check footnotes | `Space` |
 | Highlight or add a note | `1` / `2` |
 | Split a passage into sentences | `3` |
 | Switch between a table and its chart | `4` |

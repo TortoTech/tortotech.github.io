@@ -47,6 +47,11 @@ export default defineConfig({
               slug: 'docs',
             },
             {
+              label: '支持的格式与导入方法',
+              translations: { en: 'Supported formats and imports' },
+              slug: 'guides/formats',
+            },
+            {
               label: '翻页、排版和主题',
               translations: { en: 'Page turning, layout and themes' },
               slug: 'guides/reading-layout',

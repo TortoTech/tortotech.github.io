@@ -11,7 +11,7 @@ description: Choose columns, pages or continuous scrolling, keep book formatting
 
 | Content | Available modes | Options |
 | --- | --- | --- |
-| Reflowable EPUBs, plain text and reflowed PDFs | Focus, Columns, Scroll | Select Columns to choose one or two columns. |
+| Reflowable EPUBs, plain text, Markdown and reflowed PDFs | Focus, Columns, Scroll | Select Columns to choose one or two columns. |
 | Fixed-layout EPUBs and original PDFs | Pages, Scroll | Select Pages to show one or two pages at once. Zoom using the controls at the bottom right. |
 
 The count selector disappears in Focus and Scroll. Fixed layouts preserve the positions and proportions of each page. You can select and translate text where a text layer exists. Scanned images need [OCR](../ocr-providers/).
@@ -24,9 +24,11 @@ The count selector disappears in Focus and Scroll. Fixed layouts preserve the po
 - To **choose your own fonts and text size**, turn off book formatting. Focus always uses the built-in styles, so the switch is disabled there.
 - **Fixed-layout EPUBs and original PDFs** always use the original page design. For text PDFs, use local reflow on desktop to change fonts or enter Focus.
 
+**Markdown** always uses the built-in layout. See the [import example](../formats/) to keep local images with your notes.
+
 ## Save a reading theme
 
-On desktop, open **Fonts** and drag the text size slider. The dot marks the default. Choose a background and brightness under **Colors**. After making changes, open **Themes**, select **Save current settings** and name the theme. You can now select it in another book.
+On desktop, open **Fonts** and drag the text size slider. The dot marks the default. Choose a background and brightness under **Colors**. After making changes, open **Themes**, select **Save current settings** and name the theme. Before saving or switching themes, compare the new settings with the originals to check the font, size and colors. You can reuse the saved theme in other books.
 
 ![Fonts and the text size slider](/images/showcase/font-settings-en.webp)
 

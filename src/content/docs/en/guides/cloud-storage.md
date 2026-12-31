@@ -3,7 +3,7 @@ title: Sync your library with WebDAV
 description: Connect a cloud drive or your own WebDAV server, continue reading on another device and troubleshoot missing progress.
 ---
 
-Torto connects directly to your WebDAV provider. It can sync books, reading positions, highlights, notes, reading statistics and PDF reflows created on desktop. You can skip setup if you only read locally.
+Torto connects directly to your WebDAV provider. It can sync books, reading positions, highlights, notes, reading statistics and PDF reflows created on desktop. Local images included when you [import Markdown](../formats/) sync with the document. You can skip setup if you only read locally.
 
 ## Connect your first two devices
 

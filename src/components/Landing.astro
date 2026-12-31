@@ -474,6 +474,7 @@ const footerCopy = t.footer.copy.replace('{year}', year);
               }
             });
             step.addEventListener('keydown', function (e) {
+              if (e.target !== step) return;
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault();
                 activateStep(idx);

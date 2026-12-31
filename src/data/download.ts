@@ -157,6 +157,7 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
       ],
       guideTip: '安装完成后，可查看以下配置指南：',
       guideLinks: [
+        { label: '支持的格式与导入方法', href: `${base}guides/formats/` },
         { label: '翻页、排版和主题', href: `${base}guides/reading-layout/` },
         { label: '专注模式指南', href: `${base}guides/focus-mode/` },
         { label: '扫描版 PDF OCR 配置', href: `${base}guides/ocr-providers/` },
@@ -265,6 +266,7 @@ export function getDownloadContent(lang: Lang, base: string): DownloadContent {
     ],
     guideTip: 'After installing, check out these guides:',
     guideLinks: [
+      { label: 'Supported formats and imports', href: `${base}en/guides/formats/` },
       { label: 'Page turning, layout and themes', href: `${base}en/guides/reading-layout/` },
       { label: 'Focus Mode Guide', href: `${base}en/guides/focus-mode/` },
       { label: 'OCR Setup for Scanned PDFs', href: `${base}en/guides/ocr-providers/` },
